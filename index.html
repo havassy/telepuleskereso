@@ -179,6 +179,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 .map-choice button:hover[aria-pressed="false"] { background: var(--green-wash); }
 .map-mode {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px 12px;
@@ -192,6 +193,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 .map-stage { height: clamp(395px, 65vh, 640px); position: relative; background: #e5e9e1; }
 .map-stage > .basemap {
   position: absolute;
+  z-index: 0;
   inset: 0;
   overflow: hidden;
   visibility: hidden;
@@ -395,8 +397,9 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
           <div class="map-mode" aria-live="polite">
             <span id="map-status"></span>
             <strong id="map-factor" hidden></strong>
+            <button type="button" class="button button-outline" id="choose-offline" hidden>Tartaléktérkép betöltése</button>
           </div>
-          <div class="map-stage" id="map-stage" data-map-view="offline">
+          <div class="map-stage" id="map-stage" data-map-view="empty">
             <div class="basemap" id="online-map" aria-hidden="true"></div>
             <p class="visually-hidden" id="map-help">Nagyítás egérgörgővel vagy a plusz és mínusz billentyűkkel. Mozgatás húzással vagy a nyilakkal. Feladvány közben Enterrel a célkereszt helye adható be válaszként. A nulla visszaállítja az alapnézetet.</p>
             <canvas id="map" tabindex="0" aria-label="Magyarország nagyítható térképe. A feladványra itt jelölhetsz választ." aria-describedby="map-help"></canvas>
@@ -416,7 +419,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
             <span id="map-attribution" class="map-attribution">
               <span id="attribution-white" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a></span>
               <span id="attribution-osm" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a></span>
-              <span id="attribution-offline"><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span>
+              <span id="attribution-offline" hidden><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span>
             </span>
           </div>
         </section>
@@ -432,7 +435,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
         <details id="sources">
           <summary>Források</summary>
           <p>A kérdésbank egyesíti a <cite>Földrajz részletes érettségi vizsgakövetelmény</cite> településrovatát (48–49. oldal) és a két helyi tanterv településlistáját (a hat évfolyamos képzés 34. oldala, a négy évfolyamos képzés 14. oldala). Így az egyetlen listában szereplő települések is játszhatók.</p>
-          <p>A fehér vaktérkép a CARTO Positron feliratmentes rétege. A feliratos nézet az OpenStreetMap alaprétege, amely webes címen tölthető be. Hálózati hiba esetén a fájlba épített Natural Earth vaktérkép használható. A célpontok a települések központi részén találhatók. A feladványok és a célpontok forrásai a menet végén jelennek meg.</p>
+          <p>A fehér vaktérkép a CARTO Positron feliratmentes rétege. A feliratos nézet az OpenStreetMap alaprétege, amely webes címen tölthető be. Betöltési hiba esetén a Tartaléktérkép betöltése gombbal választható a beépített Natural Earth vaktérkép. A célpontok a települések központi részén találhatók. A feladványok és a célpontok forrásai a menet végén jelennek meg.</p>
           <ul id="city-sources" hidden></ul>
         </details>
       </div>
@@ -443,7 +446,6 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
   <script>"use strict";
 
 const byId = id => document.getElementById(id);
-const geography = JSON.parse(byId("map-data").textContent);
 const cities = JSON.parse(byId("city-data").textContent);
 const roundSize = Math.min(8, cities.length);
 const hintFactors = [1, 0.8, 0.6, 0.4];
@@ -520,12 +522,20 @@ function makePath(lines, close) {
   return path;
 }
 
-const countryPaths = geography.countries.map(country => ({
-  domestic: country.code === "HUN",
-  path: makePath(country.polygons.flat(), true)
-})).sort((a, b) => Number(a.domestic) - Number(b.domestic));
-const waterPaths = makePath(geography.rivers, false);
-const lakePaths = makePath(geography.lakes.flat(), true);
+let offlinePaths;
+
+function prepareOfflinePaths() {
+  const geography = JSON.parse(byId("map-data").textContent);
+  const countryPaths = geography.countries.map(country => ({
+    domestic: country.code === "HUN",
+    path: makePath(country.polygons.flat(), true)
+  })).sort((a, b) => Number(a.domestic) - Number(b.domestic));
+  return {
+    countryPaths,
+    waterPaths: makePath(geography.rivers, false),
+    lakePaths: makePath(geography.lakes.flat(), true)
+  };
+}
 const baseScale = () => Math.min(size.width / 5.2, size.height / 3.42);
 const mapScale = () => baseScale() * viewport.zoom;
 
@@ -564,20 +574,21 @@ const basemaps = {
   }
 };
 let mapMode = "white";
-let basemapView = "offline";
+let basemapView = "empty";
 
 function selectMapMode(mode) {
+  const changed = mode !== mapMode;
   mapMode = mode;
   byId("choose-white").setAttribute("aria-pressed", String(mode === "white"));
   byId("choose-osm").setAttribute("aria-pressed", String(mode === "osm"));
   for (const [key, tile] of tileCache) {
     if (key.startsWith(mode + "/") && tile.status === "failed") tileCache.delete(key);
   }
-  mapStage.dataset.mapView = "offline";
+  if (changed) mapStage.dataset.mapView = "empty";
   scheduleDraw();
 }
 
-function showBasemap(view, message) {
+function showBasemap(view, message, offerFallback = false) {
   if (basemapView !== view || mapStage.dataset.mapView !== view) {
     basemapView = view;
     mapStage.dataset.mapView = view;
@@ -587,6 +598,8 @@ function showBasemap(view, message) {
   }
   const status = byId("map-status");
   if (status.textContent !== message) status.textContent = message;
+  byId("choose-offline").hidden = !offerFallback;
+  canvas.classList.toggle("can-answer", state.phase === "round" && view !== "empty");
   if (view === "osm" && state.phase === "round" && !state.labeledMapUsed) {
     state.labeledMapUsed = true;
     updateHintButton();
@@ -597,23 +610,48 @@ function rememberTile(key, mode, z, x, y) {
   const existing = tileCache.get(key);
   if (existing) return existing;
   const image = document.createElement("img");
-  const tile = { image, status: "loading" };
+  const tile = { image, mode, z, x, y, status: "loading" };
   tileCache.set(key, tile);
   image.alt = "";
   image.draggable = false;
   image.hidden = true;
   image.referrerPolicy = "strict-origin-when-cross-origin";
+  const fail = () => {
+    tile.status = "failed";
+    scheduleDraw();
+  };
+  const timer = setTimeout(fail, 8000);
   image.onload = () => {
+    clearTimeout(timer);
     tile.status = "ready";
     image.hidden = false;
     scheduleDraw();
   };
   image.onerror = () => {
-    tile.status = "failed";
-    scheduleDraw();
+    clearTimeout(timer);
+    fail();
   };
   image.src = basemaps[mode].url(z, x, y);
   return tile;
+}
+
+function positionTile(tile, foreground) {
+  const degrees = 360 / 2 ** tile.z;
+  const width = degrees * stretch * mapScale();
+  const { x, y } = displayPoint({
+    x: (tile.x * degrees - 180 - centerLon) * stretch,
+    y: (centerMercator - 180 + tile.y * degrees) * stretch
+  });
+  const left = Math.round(x);
+  const top = Math.round(y);
+  const right = Math.round(x + width);
+  const bottom = Math.round(y + width);
+  tile.image.style.left = left + "px";
+  tile.image.style.top = top + "px";
+  tile.image.style.width = right - left + "px";
+  tile.image.style.height = bottom - top + "px";
+  tile.image.style.zIndex = foreground ? 20 : tile.z;
+  return right > 0 && left < size.width && bottom > 0 && top < size.height;
 }
 
 function updateTiles(mode) {
@@ -625,61 +663,65 @@ function updateTiles(mode) {
   const top = (180 - centerMercator + topLeft.y / stretch) / tileDegrees;
   const visible = new Set();
   const density = mode === "white" && size.ratio >= 1.5 ? "2x/" : "";
-  let loaded = false;
+  let ready = 0;
   let waiting = false;
+  let failed = false;
+  let retained = false;
 
   for (let x = Math.floor(left); x < left + size.width / tileWidth; x++) {
     for (let y = Math.floor(top); y < top + size.height / tileWidth; y++) {
       if (x < 0 || y < 0 || x >= 2 ** z || y >= 2 ** z) continue;
       const key = mode + "/" + density + z + "/" + x + "/" + y;
       const tile = rememberTile(key, mode, z, x, y);
-      const l = Math.round((x - left) * tileWidth);
-      const t = Math.round((y - top) * tileWidth);
-      tile.image.style.left = l + "px";
-      tile.image.style.top = t + "px";
-      tile.image.style.width = (Math.round((x + 1 - left) * tileWidth) - l) + "px";
-      tile.image.style.height = (Math.round((y + 1 - top) * tileWidth) - t) + "px";
+      positionTile(tile, true);
       if (visibleTiles.get(key) !== tile) {
         visibleTiles.get(key)?.image.remove();
         tileContainer.append(tile.image);
         visibleTiles.set(key, tile);
       }
       visible.add(key);
-      loaded ||= tile.status === "ready";
+      if (tile.status === "ready") ready++;
       waiting ||= tile.status === "loading";
+      failed ||= tile.status === "failed";
     }
   }
   for (const [key, tile] of visibleTiles) {
     if (visible.has(key)) continue;
+    if (ready < visible.size && tile.mode === mode && tile.status === "ready" && positionTile(tile, false)) {
+      retained = true;
+      continue;
+    }
     tile.image.remove();
     visibleTiles.delete(key);
   }
   for (const key of tileCache.keys()) {
     if (tileCache.size <= 64) break;
-    if (!visible.has(key)) tileCache.delete(key);
+    if (!visibleTiles.has(key)) tileCache.delete(key);
   }
-  return { loaded, waiting };
+  return { hasMap: ready > 0 || retained, waiting, failed };
 }
 
 function updateBasemap() {
+  if (mapMode === "offline") {
+    showBasemap("offline", "Beépített vaktérkép · Magyarország");
+    return;
+  }
   const basemap = basemaps[mapMode];
   if (navigator.onLine === false) {
-    showBasemap("offline", "Offline vaktérkép · határok és főbb vizek");
+    showBasemap("empty", "Nincs internetkapcsolat.", true);
     return;
   }
   if (mapMode === "osm" && !["https:", "http:"].includes(location.protocol)) {
-    showBasemap("offline", "Az OpenStreetMap webes címen tölthető be. A beépített vaktérkép látszik.");
+    showBasemap("empty", "Az OpenStreetMap webes címen tölthető be.", true);
     return;
   }
-  const { loaded, waiting } = updateTiles(mapMode);
-  if (loaded) {
-    showBasemap(mapMode, basemap.description);
-  } else if (waiting) {
-    showBasemap("offline", basemap.title + " betöltése… Addig a beépített vaktérkép látszik.");
-  } else if (mapMode === "white" && location.protocol === "file:") {
-    showBasemap("offline", "A CARTO-térkép helyi fájlból nem töltődött be. Webes címről próbáld ki. A beépített vaktérkép látszik.");
+  const { hasMap, waiting, failed } = updateTiles(mapMode);
+  const view = hasMap ? mapMode : "empty";
+  if (failed && !waiting) {
+    const message = hasMap ? "A térkép egy része nem töltődött be." : basemap.title + " jelenleg nem érhető el.";
+    showBasemap(view, message, true);
   } else {
-    showBasemap("offline", basemap.title + " jelenleg nem érhető el. A beépített vaktérkép látszik.");
+    showBasemap(view, waiting ? basemap.title + " betöltése…" : basemap.description);
   }
 }
 
@@ -809,6 +851,7 @@ function updateScale() {
 }
 
 function drawOfflineMap() {
+  const { countryPaths, waterPaths, lakePaths } = (offlinePaths ??= prepareOfflinePaths());
   const scale = mapScale();
   context.fillStyle = "#e5e9e1";
   context.fillRect(0, 0, size.width, size.height);
@@ -841,7 +884,7 @@ function drawMap() {
   if (basemapView === "offline") drawOfflineMap();
   if (state.phase === "summary") drawSummaryResults();
   else if (state.result) drawResult(state.result);
-  else if (state.phase === "round" && document.activeElement === canvas &&
+  else if (state.phase === "round" && basemapView !== "empty" && document.activeElement === canvas &&
       (keyboardAim || canvas.matches(":focus-visible"))) drawCrosshair();
   updateScale();
 }
@@ -993,8 +1036,7 @@ function newRound() {
   byId("answer").hidden = true;
   byId("map-legend").hidden = true;
   byId("map-operation").hidden = false;
-  canvas.classList.add("can-answer");
-  selectMapMode("white");
+  selectMapMode(mapMode === "offline" ? "offline" : "white");
   updateHintButton();
   resetMap();
   byId("round-title").focus({ preventScroll: true });
@@ -1023,7 +1065,7 @@ function requestHint() {
 }
 
 function submit(guess, viaKeyboard = false) {
-  if (state.phase !== "round") return;
+  if (state.phase !== "round" || basemapView === "empty") return;
   const city = state.deck[state.index];
   const seconds = (performance.now() - state.started) / 1000;
   const distance = distanceKm(unproject(guess), city);
@@ -1144,7 +1186,7 @@ function pointerEnd(event) {
   const point = localPoint(event);
   if (Math.hypot(point.x - dragOrigin.x, point.y - dragOrigin.y) >= 7) return;
   if (point.x < 0 || point.y < 0 || point.x > size.width || point.y > size.height) return;
-  if (state.phase === "round") pendingGuess = worldPoint(point);
+  if (state.phase === "round" && basemapView !== "empty") pendingGuess = worldPoint(point);
 }
 
 function commitMapClick() {
@@ -1210,6 +1252,7 @@ byId("hint").addEventListener("click", requestHint);
 byId("next").addEventListener("click", nextRound);
 byId("choose-white").addEventListener("click", () => selectMapMode("white"));
 byId("choose-osm").addEventListener("click", () => selectMapMode("osm"));
+byId("choose-offline").addEventListener("click", () => selectMapMode("offline"));
 byId("zoom-in").addEventListener("click", () => zoomMap(1.45));
 byId("zoom-out").addEventListener("click", () => zoomMap(1 / 1.45));
 byId("reset-map").addEventListener("click", resetMap);
