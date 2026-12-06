@@ -149,6 +149,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 .results { width: 100%; border-collapse: collapse; font-size: .83rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .results th, .results td { border-bottom: 1px solid var(--stroke); padding: 5px 4px; text-align: right; }
 .results th:first-child, .results td:first-child { text-align: left; }
+.results td:first-child { white-space: normal; overflow-wrap: anywhere; }
 .results thead { color: var(--muted); }
 .result-number {
   display: inline-grid;
@@ -380,7 +381,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
             </dl>
             <div class="results-wrap">
               <table class="results">
-                <thead><tr><th scope="col">Település</th><th scope="col">Eltérés</th><th scope="col">Pont</th></tr></thead>
+                <thead><tr><th scope="col">Település</th><th scope="col">Eltérés</th><th scope="col">Idő (mp)</th><th scope="col">Pont</th></tr></thead>
                 <tbody id="results"></tbody>
               </table>
             </div>
@@ -1123,6 +1124,7 @@ function showSummary() {
     badge.textContent = String(index + 1);
     row.insertCell().append(badge, item.city.name);
     row.insertCell().textContent = formatDistance(item.distance);
+    row.insertCell().textContent = number.format(item.seconds);
     const points = number.format(item.points);
     row.insertCell().textContent = item.multiplier === 2 ? points + " (×2)" : points;
     return row;
