@@ -470,6 +470,7 @@ const viewport = { x: 0, y: 0, zoom: 1 };
 const size = { width: 0, height: 0, ratio: 1 };
 const state = { phase: "intro", deck: [], index: 0, hints: 0, started: 0, results: [], result: null, labeledMapUsed: false };
 let summaryHome = null;
+let summaryResult = null;
 const pointers = new Map();
 let dragOrigin = null;
 let dragged = false;
@@ -886,8 +887,9 @@ function drawMap() {
   context.setTransform(size.ratio, 0, 0, size.ratio, 0, 0);
   context.clearRect(0, 0, size.width, size.height);
   if (basemapView === "offline") drawOfflineMap();
-  if (state.phase === "summary") drawSummaryResults();
-  else if (state.result) drawResult(state.result);
+  const result = summaryResult ?? state.result;
+  if (state.phase === "summary" && !summaryResult) drawSummaryResults();
+  else if (result) drawResult(result);
   else if (state.phase === "round" && basemapView !== "empty" && document.activeElement === canvas &&
       (keyboardAim || canvas.matches(":focus-visible"))) drawCrosshair();
   updateScale();
@@ -935,7 +937,11 @@ function updateMapControls() {
 }
 
 function resetMap() {
-  Object.assign(viewport, summaryHome ?? { x: 0, y: 0, zoom: 1 });
+  if (state.phase === "summary") {
+    showSummaryResult(null);
+    return;
+  }
+  Object.assign(viewport, { x: 0, y: 0, zoom: 1 });
   updateMapControls();
   scheduleDraw();
 }
@@ -976,24 +982,41 @@ function frameResult(guess, target) {
   updateMapControls();
 }
 
-function fitSummaryMap() {
-  const points = state.results.flatMap(result => Object.values(resultPositions(result)));
+function fittedResultView(points, padX, padY) {
   const xs = points.map(point => point.x);
   const ys = points.map(point => point.y);
   const left = Math.min(...xs);
   const right = Math.max(...xs);
   const top = Math.min(...ys);
   const bottom = Math.max(...ys);
-  const padX = Math.min(70, size.width * 0.21);
-  const padY = Math.min(48, size.height * 0.18);
-  summaryHome = {
+  const scale = baseScale();
+  return {
     x: (left + right) / 2,
     y: (top + bottom) / 2,
     zoom: Math.min(maximumZoom,
-      (size.width - 2 * padX) / (Math.max(right - left, 0.01) * baseScale()),
-      (size.height - 2 * padY) / (Math.max(bottom - top, 0.01) * baseScale()))
+      (size.width - 2 * padX) / ((right - left) * scale),
+      (size.height - 2 * padY) / ((bottom - top) * scale))
   };
-  resetMap();
+}
+
+function showSummaryResult(result) {
+  summaryResult = result;
+  byId("map-title").textContent = result ? "Eredménytérkép · " + result.city.name : "Eredménytérkép";
+  byId("target-legend-label").textContent = result ? result.city.targetName : "Célpont";
+  canvas.setAttribute("aria-label", result
+    ? result.city.name + " eredménytérképe. A zöld célpont és a saját jelölés látható."
+    : "A menet eredménytérképe. A zöld célpontok számai az eredménylista sorszámaihoz tartoznak.");
+  Object.assign(viewport, result
+    ? fittedResultView(Object.values(resultPositions(result)), Math.min(70, size.width * 0.21), Math.min(30, size.height * 0.12))
+    : summaryHome);
+  updateMapControls();
+  scheduleDraw();
+}
+
+function fitSummaryMap() {
+  const points = state.results.flatMap(result => Object.values(resultPositions(result)));
+  summaryHome = fittedResultView(points, Math.min(70, size.width * 0.21), Math.min(48, size.height * 0.18));
+  showSummaryResult(summaryResult);
 }
 
 function shuffled(items) {
@@ -1025,6 +1048,7 @@ function updateHintButton() {
 function newRound() {
   Object.assign(state, { phase: "round", hints: 0, result: null, labeledMapUsed: false });
   summaryHome = null;
+  summaryResult = null;
   pendingGuess = null;
   byId("map-title").textContent = "Magyarország";
   canvas.setAttribute("aria-label", "Magyarország nagyítható térképe. A feladványra itt jelölhetsz választ.");
@@ -1103,9 +1127,6 @@ function submit(guess, viaKeyboard = false) {
 
 function showSummary() {
   state.phase = "summary";
-  byId("map-title").textContent = "Eredménytérkép";
-  byId("target-legend-label").textContent = "Célpont";
-  canvas.setAttribute("aria-label", "A menet eredménytérképe. A zöld célpontok számai az eredménylista sorszámaihoz tartoznak.");
   byId("reset-map").title = "Az összes eredmény megjelenítése";
   byId("reset-map").setAttribute("aria-label", "Az összes eredmény megjelenítése");
   byId("map-legend").hidden = false;
@@ -1122,7 +1143,17 @@ function showSummary() {
     const badge = document.createElement("span");
     badge.className = "result-number";
     badge.textContent = String(index + 1);
-    row.insertCell().append(badge, item.city.name);
+    const link = document.createElement("a");
+    link.href = "#map-title";
+    link.textContent = item.city.name;
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      showSummaryResult(item);
+      const mapTitle = byId("map-title");
+      mapTitle.focus({ preventScroll: true });
+      mapTitle.scrollIntoView({ block: narrowScreen.matches ? "start" : "nearest" });
+    });
+    row.insertCell().append(badge, link);
     row.insertCell().textContent = formatDistance(item.distance);
     row.insertCell().textContent = number.format(item.seconds);
     const points = number.format(item.points);
