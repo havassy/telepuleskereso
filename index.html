@@ -430,7 +430,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
       <div class="notes">
         <details id="scoring">
           <summary>Pontozás</summary>
-          <p>A pontosság legfeljebb 100 alappontot ér. Az egyetlen célponttól mért légvonalbeli eltérés kilométerenként 4 pontot von le. Például 5 km eltérés 80, 10 km 60 alappontot ér. 25 km-től a pontossági pont 0.</p>
+          <p>A célponttól legfeljebb 50 méterre a pontosság 100 alappontot ér. Ennél nagyobb eltérésnél a célponttól mért légvonalbeli távolság kilométerenként 4 pontot von le. Például 5 km eltérés 80, 10 km 60 alappontot ér. 25 km-től a pontossági pont 0.</p>
           <p>Az első, második és harmadik segítség rendre 80%-ra, 60%-ra és 40%-ra szorozza a pontossági pontot. A válaszidő az első 20 másodpercben 0%, utána fokozatosan legfeljebb 5% levonást jelent. A legnagyobb levonás 60 másodpercnél lép életbe.</p>
           <p>A segítségek és az idő figyelembevétele után jár a térképszorzó. Ha egy feladvány alatt végig vaktérképet használsz, ×2. Amint megjelenik a feliratos térkép, az adott feladvány ×1-gyel számít akkor is, ha visszaváltasz. Minden új feladvány vaktérképen indul, ×2-es szorzóval.</p>
         </details>
@@ -451,6 +451,7 @@ const byId = id => document.getElementById(id);
 const cities = JSON.parse(byId("city-data").textContent);
 const roundSize = Math.min(8, cities.length);
 const hintFactors = [1, 0.8, 0.6, 0.4];
+const fullAccuracyKm = 0.05;
 const pointsPerKm = 4;
 const maximumZoom = 256;
 const radiusKm = 6371.0088;
@@ -499,7 +500,7 @@ function distanceKm(a, b) {
 }
 
 function score(distance, hints, seconds, multiplier = 1) {
-  const accuracy = clamp(100 - distance * pointsPerKm, 0, 100);
+  const accuracy = distance <= fullAccuracyKm ? 100 : clamp(100 - distance * pointsPerKm, 0, 100);
   const timeFactor = 1 - 0.05 * clamp((seconds - 20) / 40, 0, 1);
   const basePoints = Math.round(accuracy * hintFactors[hints] * timeFactor * 10) / 10;
   const points = basePoints * multiplier;
@@ -1111,6 +1112,7 @@ function showSummary() {
   byId("round").hidden = true;
   byId("summary").hidden = false;
   byId("summary-score").textContent = number.format(updateTotal());
+  // A későbbi ranglistán pontegyenlőségnél a kisebb, kerekítetlen átlagos eltérés dönt.
   const average = state.results.reduce((sum, item) => sum + item.distance, 0) / state.results.length;
   byId("summary-distance").textContent = formatDistance(average);
   byId("summary-hints").textContent = state.results.reduce((sum, item) => sum + item.hints, 0);
