@@ -1115,9 +1115,9 @@ function showSummary() {
     badge.className = "result-number";
     badge.textContent = String(index + 1);
     row.insertCell().append(badge, item.city.name);
-    for (const value of [formatDistance(item.distance), number.format(item.points)]) {
-      row.insertCell().textContent = value;
-    }
+    row.insertCell().textContent = formatDistance(item.distance);
+    const points = number.format(item.points);
+    row.insertCell().textContent = item.multiplier === 2 ? points + " (×2)" : points;
     return row;
   });
   byId("results").replaceChildren(...rows);
