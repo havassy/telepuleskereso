@@ -381,9 +381,10 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
           <div id="intro">
             <p class="eyebrow">Magyarország · <span id="bank-count">70</span> település</p>
             <h2 id="intro-title" tabindex="-1">Melyik település?</h2>
-            <p class="intro-text">Ismerd fel a települést a leírásból, majd kattints a központi részére a térképen. Egy menetben <span id="intro-count">8</span> különböző feladványt kapsz.</p>
+            <p class="intro-text">Ismerd fel a települést a leírásból, majd kattints a központi részére a térképen. Egy játékban <span id="intro-count">nyolc</span> települést kapsz.</p>
             <ul class="intro-rules">
               <li><span class="rule-icon" aria-hidden="true">⌖</span><span>Minél közelebb kattintasz a célponthoz, annál több pontot kapsz.</span></li>
+              <li><span class="rule-icon" aria-hidden="true">◷</span><span>A gyorsaság is számít!</span></li>
               <li><span class="rule-icon" aria-hidden="true">×2</span><span>Dupla pont jár, ha a feladvány során végig vaktérképet használsz.</span></li>
               <li><span class="rule-icon" aria-hidden="true">+</span><span>Ha elakadsz, három segítséget kérhetsz. Minden segítség csökkenti a megszerezhető pontot.</span></li>
             </ul>
@@ -437,8 +438,8 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
           <div class="map-heading">
             <h2 id="map-title" tabindex="-1">Magyarország</h2>
             <div class="map-choice" role="group" aria-label="Alaptérkép választása">
-              <button type="button" id="choose-white" aria-pressed="true">Fehér vaktérkép</button>
-              <button type="button" id="choose-osm" aria-pressed="false">OpenStreetMap · ×1</button>
+              <button type="button" id="choose-white" aria-pressed="true">Kontúrtérkép · ×2</button>
+              <button type="button" id="choose-osm" aria-pressed="false">Normál térkép · ×1</button>
             </div>
           </div>
           <div class="map-mode" aria-live="polite">
@@ -1166,7 +1167,8 @@ function setStudyMode(active) {
   byId("study-list").hidden = !active;
   byId("leave-study").hidden = !active;
   byId("game-notes").hidden = active;
-  byId("choose-osm").textContent = active ? "OpenStreetMap" : "OpenStreetMap · ×1";
+  byId("choose-white").textContent = active ? "Kontúrtérkép" : "Kontúrtérkép · ×2";
+  byId("choose-osm").textContent = active ? "Normál térkép" : "Normál térkép · ×1";
   const title = byId("map-title");
   title.textContent = active ? "Tanulás · Magyarország" : "Magyarország";
   canvas.setAttribute("aria-label", active
@@ -1448,7 +1450,8 @@ function fillSources() {
 }
 
 byId("bank-count").textContent = cities.length;
-for (const id of ["intro-count", "summary-count"]) byId(id).textContent = roundSize;
+byId("intro-count").textContent = roundSize === 8 ? "nyolc" : roundSize;
+byId("summary-count").textContent = roundSize;
 byId("summary-max").textContent = number.format(roundSize * 200);
 byId("running-score").lastElementChild.textContent = " / " + number.format(roundSize * 200);
 byId("progress").max = roundSize;
