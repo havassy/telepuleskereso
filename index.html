@@ -400,7 +400,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
               <li><span class="rule-icon" aria-hidden="true">⌖</span><span>Minél közelebb kattintasz a célponthoz, annál több pontot kapsz.</span></li>
               <li><span class="rule-icon" aria-hidden="true">◷</span><span>A gyorsaság is számít!</span></li>
               <li><span class="rule-icon" aria-hidden="true">×2</span><span>Dupla pont jár, ha a feladvány során végig vaktérképet használsz.</span></li>
-              <li><span class="rule-icon" aria-hidden="true">+</span><span>Ha elakadsz, segítséget kérhetsz. Ekkor topográfiai útmutatót kapsz, és megjelennek a vármegyehatárok és a vármegyenevek. A segítség 25%-kal csökkenti a megszerzett pontot.</span></li>
+              <li><span class="rule-icon" aria-hidden="true">+</span><span>Ha elakadsz, segítséget kérhetsz. Ekkor topográfiai útmutatót kapsz, és megjelennek a megyehatárok és a megyenevek. A segítség 25%-kal csökkenti a megszerzett pontot.</span></li>
             </ul>
             <button type="button" class="button button-primary wide" id="start" disabled>Játék indítása</button>
             <p class="data-status" id="game-data-status" role="status">A feladványok betöltése…</p>
@@ -458,8 +458,8 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
               <button type="button" id="choose-osm" aria-pressed="true">Normál térkép · ×1</button>
             </div>
             <div class="map-choice" id="study-county-control" hidden>
-              <button type="button" id="toggle-counties" aria-pressed="false" aria-describedby="county-status" disabled>Vármegyehatárok</button>
-              <p class="data-status" id="county-status" role="status">A vármegyehatárok betöltése…</p>
+              <button type="button" id="toggle-counties" aria-pressed="false" aria-describedby="county-status" disabled>Megyehatárok</button>
+              <p class="data-status" id="county-status" role="status">A megyehatárok betöltése…</p>
             </div>
           </div>
           <div class="map-mode" aria-live="polite">
@@ -495,7 +495,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
               <span id="attribution-white" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a></span>
               <span id="attribution-osm" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a></span>
               <span id="attribution-offline" hidden><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span>
-              <span id="attribution-counties" hidden>Vármegyehatárok · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL&nbsp;1.0</a></span>
+              <span id="attribution-counties" hidden>Megyehatárok · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL&nbsp;1.0</a></span>
             </span>
           </div>
         </section>
@@ -510,9 +510,9 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
         <details id="scoring">
           <summary>Pontozás</summary>
           <p>A célponttól legfeljebb 100 méterre a pontosság 100 alappontot ér. Ennél nagyobb eltérésnél a célponttól mért légvonalbeli távolság kilométerenként 4 pontot von le. Például 5 km eltérés 80, 10 km 60 alappontot ér. 25 km-től a pontossági pont 0.</p>
-          <p>Feladványonként egyszer kérhetsz segítséget. Ekkor a település földrajzi fekvésére vonatkozó útmutató, valamint a vármegyehatárok és a vármegyenevek jelennek meg. A segítség igénybevétele esetén az egyébként megszerezhető pontszám 75%-a jár.</p>
+          <p>Feladványonként egyszer kérhetsz segítséget. Ekkor a település földrajzi fekvésére vonatkozó útmutató, valamint a megyehatárok és a megyenevek jelennek meg. A segítség igénybevétele esetén az egyébként megszerezhető pontszám 75%-a jár.</p>
           <p>A válaszidő miatti levonás 30 másodpercig 0%. Ezután egyenletesen nő: minden további 30 másodperc 10 százalékponttal növeli a levonást. A levonás 180 másodpercnél éri el az 50%-os maximumot, és ennél hosszabb válaszidő esetén sem nő tovább.</p>
-          <p>A segítség és az idő figyelembevétele után jár a térképszorzó. Ha egy feladvány alatt végig vaktérképet használsz, ×2. A segítségként megjelenő vármegyehatárok és vármegyenevek mellett is megmarad a ×2 szorzó. Amint megjelenik a Normál térkép, az adott feladvány ×1-gyel számít akkor is, ha visszaváltasz. Az oldal a Normál térképpel nyílik meg. A kiválasztott térképmód a következő feladványoknál és az eredménytérképen is megmarad.</p>
+          <p>A segítség és az idő figyelembevétele után jár a térképszorzó. Ha egy feladvány alatt végig vaktérképet használsz, ×2. A segítségként megjelenő megyehatárok és megyenevek mellett is megmarad a ×2 szorzó. Amint megjelenik a Normál térkép, az adott feladvány ×1-gyel számít akkor is, ha visszaváltasz. Az oldal a Normál térképpel nyílik meg. A kiválasztott térképmód a következő feladványoknál és az eredménytérképen is megmarad.</p>
         </details>
         <details id="sources">
           <summary>Források</summary>
@@ -751,7 +751,7 @@ function prepareOfflinePaths() {
 
 function prepareCountyLayer(geojson) {
   if (geojson?.type !== "FeatureCollection" || !Array.isArray(geojson.features) || geojson.features.length !== 20) {
-    throw new Error("A vármegyei rétegnek 20 területet kell tartalmaznia.");
+    throw new Error("A megyei rétegnek 20 területet kell tartalmaznia.");
   }
   const ids = new Set();
   const vertices = new Map();
@@ -771,17 +771,17 @@ function prepareCountyLayer(geojson) {
     const { name, iso_code, label_lat, label_lon } = feature.properties;
     if (typeof name !== "string" || !name.trim() || !/^HU-[A-Z]{2}$/.test(iso_code) ||
         ids.has(iso_code) || !isPosition([label_lon, label_lat])) {
-      throw new Error("Érvénytelen vármegyei azonosító vagy felirat.");
+      throw new Error("Érvénytelen megyei azonosító vagy felirat.");
     }
     ids.add(iso_code);
     const { type, coordinates } = feature.geometry;
-    if (type !== "Polygon" && type !== "MultiPolygon") throw new Error("Érvénytelen vármegyei geometria.");
+    if (type !== "Polygon" && type !== "MultiPolygon") throw new Error("Érvénytelen megyei geometria.");
     const rings = type === "Polygon" ? coordinates : coordinates.flat();
-    if (!rings.length) throw new Error("Üres vármegyei geometria.");
+    if (!rings.length) throw new Error("Üres megyei geometria.");
     for (const ring of rings) {
-      if (ring.length < 4) throw new Error("Hiányos vármegyehatár.");
+      if (ring.length < 4) throw new Error("Hiányos megyehatár.");
       const points = ring.map(vertexAt);
-      if (points[0] !== points.at(-1)) throw new Error("Nyitott vármegyehatár.");
+      if (points[0] !== points.at(-1)) throw new Error("Nyitott megyehatár.");
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1];
         const b = points[i];
@@ -822,10 +822,10 @@ async function loadCountyLayer() {
     countyLayer = prepareCountyLayer(await fetchJSON("./data/hungary-counties.geojson"));
   } catch (error) {
     countyLoadFailed = true;
-    console.error("A vármegyei réteg betöltése sikertelen.", error);
+    console.error("A megyei réteg betöltése sikertelen.", error);
   }
   byId("toggle-counties").disabled = !countyLayer;
-  byId("county-status").textContent = countyLayer ? "" : "A vármegyehatárok betöltése sikertelen.";
+  byId("county-status").textContent = countyLayer ? "" : "A megyehatárok betöltése sikertelen.";
   if (state.phase === "round") updateHintButton();
 }
 const baseScale = () => Math.min(size.width / 5.2, size.height / 3.42);
@@ -1174,7 +1174,7 @@ function measureCountyLabels(fontSize, maxWidth, compact) {
   const layouts = countyLayer.labels.map(({ name, point, capital }) => {
     const lines = [];
     let line = "";
-    const text = compact ? name.replace(/ vármegye$/, "") : name;
+    const text = compact ? name.replace(/ megye$/, "") : name;
     for (const word of text.split(/(?<=-)|\s+/)) {
       const combined = line + (line && !line.endsWith("-") ? " " : "") + word;
       if (line && context.measureText(combined).width > maxWidth) {
