@@ -95,7 +95,6 @@ h1, h2, h3, p, dl { margin: 0; }
 .intro-text { color: var(--muted); margin-top: 15px; }
 .intro-rules { padding: 0; margin: 22px 0; list-style: none; display: grid; gap: 13px; font-size: .92rem; }
 .intro-rules li { display: grid; grid-template-columns: 29px 1fr; align-items: start; gap: 9px; }
-#open-study { display: table; margin: 12px auto 0; padding: 5px 8px; font-size: .92rem; font-weight: 650; }
 .rule-icon { font-weight: 700; font-size: 1rem; text-align: center; color: var(--green-dark); background: var(--green-wash); border-radius: 6px; }
 .button {
   border: 1px solid transparent;
@@ -110,6 +109,8 @@ h1, h2, h3, p, dl { margin: 0; }
 .button-outline:hover { background: var(--green-wash); }
 .button-primary { background: var(--green); color: #fff; }
 .button-primary:hover { background: var(--green-dark); }
+.button-study { margin-top: 8px; background: #3a735e; color: #fff; }
+.button-study:hover { background: #316550; }
 .button-hint { background: var(--gold-wash); color: #653b18; border-color: #e8d2b0; }
 .button-hint:hover:not(:disabled) { background: #f2e0c3; }
 .button-hint:disabled { opacity: .7; }
@@ -389,7 +390,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
               <li><span class="rule-icon" aria-hidden="true">+</span><span>Ha elakadsz, három segítséget kérhetsz. Minden segítség csökkenti a megszerezhető pontot.</span></li>
             </ul>
             <button type="button" class="button button-primary wide" id="start">Játék indítása</button>
-            <a id="open-study" href="#map-title">Tanulás</a>
+            <button type="button" class="button button-study wide" id="open-study">Tanulás</button>
           </div>
 
           <div id="round" hidden>
@@ -438,8 +439,8 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
           <div class="map-heading">
             <h2 id="map-title" tabindex="-1">Magyarország</h2>
             <div class="map-choice" role="group" aria-label="Alaptérkép választása">
-              <button type="button" id="choose-white" aria-pressed="true">Kontúrtérkép · ×2</button>
-              <button type="button" id="choose-osm" aria-pressed="false">Normál térkép · ×1</button>
+              <button type="button" id="choose-white" aria-pressed="false">Kontúrtérkép · ×2</button>
+              <button type="button" id="choose-osm" aria-pressed="true">Normál térkép · ×1</button>
             </div>
           </div>
           <div class="map-mode" aria-live="polite">
@@ -490,7 +491,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
           <summary>Pontozás</summary>
           <p>A célponttól legfeljebb 50 méterre a pontosság 100 alappontot ér. Ennél nagyobb eltérésnél a célponttól mért légvonalbeli távolság kilométerenként 4 pontot von le. Például 5 km eltérés 80, 10 km 60 alappontot ér. 25 km-től a pontossági pont 0.</p>
           <p>Az első, második és harmadik segítség rendre 80%-ra, 60%-ra és 40%-ra szorozza a pontossági pontot. A válaszidő az első 20 másodpercben 0%, utána fokozatosan legfeljebb 5% levonást jelent. A legnagyobb levonás 60 másodpercnél lép életbe.</p>
-          <p>A segítségek és az idő figyelembevétele után jár a térképszorzó. Ha egy feladvány alatt végig vaktérképet használsz, ×2. Amint megjelenik a feliratos térkép, az adott feladvány ×1-gyel számít akkor is, ha visszaváltasz. Minden új feladvány vaktérképen indul, ×2-es szorzóval.</p>
+          <p>A segítségek és az idő figyelembevétele után jár a térképszorzó. Ha egy feladvány alatt végig vaktérképet használsz, ×2. Amint megjelenik a feliratos térkép, az adott feladvány ×1-gyel számít akkor is, ha visszaváltasz. Az oldal a Normál térképpel nyílik meg. A kiválasztott térképmód a következő feladványoknál és az eredménytérképen is megmarad.</p>
         </details>
         <details id="sources">
           <summary>Források</summary>
@@ -637,7 +638,7 @@ const basemaps = {
     }
   }
 };
-let mapMode = "white";
+let mapMode = "osm";
 let basemapView = "empty";
 
 function selectMapMode(mode) {
@@ -1175,7 +1176,6 @@ function setStudyMode(active) {
     ? "Települések térképe. A bemutatók a zöld jelölőkre vagy a térkép alatti településnevekre kattintva nyithatók meg."
     : "Magyarország nagyítható térképe. A feladványra itt jelölhetsz választ.");
   resizeMap();
-  selectMapMode("white");
   resetMap();
   (active ? title : byId("open-study")).focus();
 }
@@ -1207,7 +1207,7 @@ function updateHintButton() {
 }
 
 function newRound() {
-  Object.assign(state, { phase: "round", hints: 0, result: null, labeledMapUsed: false });
+  Object.assign(state, { phase: "round", hints: 0, result: null, labeledMapUsed: mapStage.dataset.mapView === "osm" });
   summaryHome = null;
   summaryResult = null;
   pendingMapPoint = null;
@@ -1225,7 +1225,6 @@ function newRound() {
   byId("answer").hidden = true;
   byId("map-legend").hidden = true;
   byId("map-operation").hidden = false;
-  selectMapMode(mapMode === "offline" ? "offline" : "white");
   updateHintButton();
   resetMap();
   byId("round-title").focus({ preventScroll: true });
@@ -1459,10 +1458,7 @@ fillSources();
 fillStudyList();
 
 byId("start").addEventListener("click", startGame);
-byId("open-study").addEventListener("click", event => {
-  event.preventDefault();
-  setStudyMode(true);
-});
+byId("open-study").addEventListener("click", () => setStudyMode(true));
 byId("leave-study").addEventListener("click", event => {
   event.preventDefault();
   setStudyMode(false);
