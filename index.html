@@ -69,6 +69,8 @@ h1, h2, h3, p, dl { margin: 0; }
   margin-bottom: 23px;
 }
 .brand, .top-actions, .running-score { display: flex; align-items: center; gap: 12px; }
+.brand { color: inherit; text-decoration: none; }
+.brand:hover h1 { text-decoration: underline; }
 .brand h1 { font-size: clamp(1.05rem, 2.5vw, 1.4rem); font-weight: 720; line-height: 1.2; }
 .brand-icon {
   position: relative;
@@ -378,10 +380,10 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 <body>
   <div class="page">
     <header class="masthead">
-      <div class="brand">
+      <a class="brand" id="home-link" href="#intro-title" aria-label="Településkereső – vissza a kezdőoldalra">
         <span class="brand-icon" aria-hidden="true"><i></i></span>
         <h1>Településkereső</h1>
-      </div>
+      </a>
       <div class="top-actions">
         <a id="leave-study" href="#intro-title" hidden>Vissza a játékhoz</a>
         <div class="running-score" id="running-score" hidden><span>Összpont</span><strong id="total-score">0</strong><span> / 1600</span></div>
@@ -1504,6 +1506,35 @@ function setStudyMode(active) {
   (active ? title : byId("open-study")).focus();
 }
 
+function returnHome() {
+  if ((state.phase === "round" || state.phase === "answer") &&
+      !window.confirm("Visszatérsz a kezdőoldalra? A folyamatban lévő játék eredménye elveszik.")) return;
+  Object.assign(state, { phase: "intro", deck: [], index: 0, hints: 0, started: 0,
+    results: [], result: null, labeledMapUsed: false });
+  summaryHome = null;
+  summaryResult = null;
+  pendingMapTap = null;
+  keyboardAim = false;
+  byId("intro").hidden = false;
+  byId("round").hidden = true;
+  byId("summary").hidden = true;
+  byId("answer").hidden = true;
+  byId("hint-text").textContent = "";
+  byId("running-score").hidden = true;
+  byId("map-legend").hidden = true;
+  byId("map-operation").hidden = false;
+  byId("map-factor").hidden = true;
+  byId("city-sources").hidden = true;
+  byId("results").replaceChildren();
+  byId("progress").value = 0;
+  byId("reset-map").title = "Alapnézet";
+  byId("reset-map").setAttribute("aria-label", "Alapnézet");
+  canvas.classList.remove("can-answer");
+  updateTotal();
+  setStudyMode(false);
+  byId("intro-title").focus();
+}
+
 function shuffled(items) {
   const deck = items.slice();
   for (let index = deck.length - 1; index > 0; index--) {
@@ -1793,6 +1824,10 @@ byId("progress").max = roundSize;
 fillSources();
 fillStudyList();
 
+byId("home-link").addEventListener("click", event => {
+  event.preventDefault();
+  returnHome();
+});
 byId("start").addEventListener("click", startGame);
 byId("retry-game-data").addEventListener("click", loadGameData);
 byId("open-study").addEventListener("click", () => setStudyMode(true));
