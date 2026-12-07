@@ -17,7 +17,7 @@ Kétféle térkép közül választhatsz:
 - **Normál térkép (×1)** – feliratokkal ellátott OpenStreetMap.
 - **Kontúrtérkép (×2)** – földrajzi nevek nélküli térkép, amelyen az utak és a vizek is láthatók.
 
-Ha elakadsz, feladványonként egyszer segítséget kérhetsz. Ekkor egy topográfiai útmutató mellett Magyarország vármegyehatárai és a vármegyék nevei is megjelennek.
+Ha elakadsz, feladványonként egyszer segítséget kérhetsz. Ekkor egy topográfiai útmutató mellett Magyarország megyehatárai és a megyék nevei is megjelennek.
 
 A játék végén térképen és táblázatban is áttekintheted az eredményeidet.
 
@@ -28,7 +28,7 @@ A játék önálló tanulási felületet is tartalmaz, ahol mind a 70 települé
 - Interaktív térkép településjelölőkkel.
 - Rövid településbemutatók.
 - Magyar ábécérendbe rendezett településlista.
-- Szabadon kapcsolható vármegyehatárok és vármegyenevek.
+- Szabadon kapcsolható megyehatárok és megyenevek.
 - Időkorlát és pontozás nélküli gyakorlás.
 
 ## Pontozás
@@ -51,7 +51,7 @@ A Településkereső a földrajzi topográfiai ismeretek fejlesztését és a t�
 
 A feladatok nem pusztán a települések térképi helyének memorizálására épülnek, hanem összekapcsolják a földrajzi névanyagot a települések gazdasági, történelmi, kulturális és természeti adottságaival.
 
-A települések kiválasztása a földrajz érettségi vizsgakövetelmények és a helyi tantervek topográfiai névanyagán alapul.
+A települések kiválasztása a földrajz érettségi vizsgakövetelmények névanyagán alapul.
 
 Az alkalmazás tanórai és önálló otthoni gyakorlásra egyaránt használható.
 
@@ -69,9 +69,9 @@ Az alkalmazás tanórai és önálló otthoni gyakorlásra egyaránt használhat
 - Normál térkép: [OpenStreetMap](https://www.openstreetmap.org/copyright)
 - Kontúrtérkép: [CARTO Positron](https://carto.com/attributions)
 - Tartaléktérkép: [Natural Earth](https://www.naturalearthdata.com/)
-- Vármegyehatárok: © [OpenStreetMap közreműködők](https://www.openstreetmap.org/copyright), [ODbL 1.0 licenc](https://opendatacommons.org/licenses/odbl/1-0/)
+- Megyehatárok: © [OpenStreetMap közreműködők](https://www.openstreetmap.org/copyright), [ODbL 1.0 licenc](https://opendatacommons.org/licenses/odbl/1-0/)
 
-A vármegyehatárok 2026. december 7-i OpenStreetMap-adatokból, geometriai egyszerűsítéssel készültek.
+A megyehatárok 2026. december 7-i OpenStreetMap-adatokból, geometriai egyszerűsítéssel készültek.
 
 A településekhez kapcsolódó további forráshivatkozások a játék végén érhetők el.
 
