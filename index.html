@@ -340,6 +340,29 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
   font-size: 1.2rem;
 }
 .study-popup button:hover { background: var(--green-wash); }
+/* Fényképes településbemutatók: a fotó eredeti képaránya megmarad. */
+.study-popup.has-photo { width: min(360px, calc(100% - 24px)); }
+.study-popup.has-photo header { position: sticky; top: -8px; z-index: 1; background: var(--panel); }
+.study-photo { margin: 10px 0 0; }
+.study-photo-link { display: block; text-align: center; border-radius: 6px; background: #e5e9e1; }
+.study-photo-link img { display: block; width: auto; height: auto; max-width: 100%; max-height: 192px; margin: auto; border-radius: 6px; object-fit: contain; }
+.study-photo figcaption { margin-top: 6px; font-size: .82rem; line-height: 1.4; }
+.study-photo .photo-credit, .photo-dialog .photo-credit { margin-top: 5px; font-size: .73rem; line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+.study-photo-link:focus-visible, .photo-dialog a:focus-visible, .photo-dialog button:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 3px; }
+.photo-dialog { width: min(960px, calc(100% - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 14px; border: 1px solid var(--stroke); border-radius: 12px; background: var(--panel); color: var(--ink); overflow: auto; }
+.photo-dialog::backdrop { background: rgba(15, 25, 22, .82); }
+.photo-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.photo-dialog header h2 { font-size: 1.15rem; overflow-wrap: anywhere; }
+.photo-dialog header button { flex-shrink: 0; min-width: 44px; min-height: 44px; border: 1px solid var(--stroke); background: var(--green-wash); color: var(--green-dark); border-radius: 8px; font-size: 1.4rem; }
+.photo-dialog figure { margin: 0; }
+.photo-dialog img { display: block; max-width: 100%; max-height: min(68dvh, 760px); width: auto; height: auto; margin: auto; object-fit: contain; border-radius: 5px; }
+.photo-dialog figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; }
+.photo-dialog .photo-original { display: inline-block; margin-top: 8px; font-size: .84rem; }
+@media (max-width: 690px) {
+  .study-photo-link img { max-height: 150px; }
+  .photo-dialog { padding: 10px; }
+  .photo-dialog img { max-height: 60dvh; }
+}
 .notes { padding: 14px 0 0; color: var(--muted); font-size: .82rem; }
 .notes details { max-width: 68ch; padding: 4px 0; }
 .notes summary { width: fit-content; color: var(--green-dark); cursor: pointer; font-weight: 670; }
@@ -485,6 +508,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
                 <button type="button" id="close-study-popup" aria-label="Bemutató bezárása">×</button>
               </header>
               <p id="study-city-text"></p>
+              <div id="study-photo-container" hidden></div>
             </section>
           </div>
           <div class="map-footer">
@@ -600,7 +624,19 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
     {"name":"Pannonhalma","lat":47.548675,"lon":17.755552,"sources":[["intezet.nori.gov.hu","https://intezet.nori.gov.hu/public/nemzeti-emlekhelyek/Pannonhalma/pannonhalma-bences-foapatsag"],["Település · Wikipédia","https://hu.wikipedia.org/wiki/Pannonhalma"],["Térképi célpont · Főtér, a Magtárnál","https://porta.pannonhalma.hu/wp-content/uploads/2026/02/Pannonkamra-vasari-tajekoztato_2026.pdf#page=2"],["A célpont további forrása","https://onkormanyzat.pannonhalma.hu/varosunk-latnivaloi"]],"reveal":"A főapátság és a hozzá kapcsolódó kultúrtáj a Kisalföld és a Sokoró találkozásánál alakult ki.","targetName":"Főtér, a Magtárnál","study":"A 10. század végén alapított bencés monostor és a hozzá kapcsolódó kultúrtáj együtt világörökségi helyszín. A Szent Márton-hegyi főapátság a szerzetesi élet és a művelődés történetét is őrzi. A helyi szerzetesi gazdálkodás része a szőlő- és gyógynövénytermesztés. A borvidék elsősorban fehérborokat ad."}
   ]
   </script>
-  <script>"use strict";
+  <dialog id="study-photo-dialog" class="photo-dialog" aria-labelledby="study-photo-title">
+  <header>
+    <h2 id="study-photo-title"></h2>
+    <button type="button" id="study-photo-close" aria-label="Nagyított kép bezárása">×</button>
+  </header>
+  <figure>
+    <div id="study-photo-large"></div>
+    <figcaption id="study-photo-caption"></figcaption>
+  </figure>
+  <div id="study-photo-credit" class="photo-credit"></div>
+  <a id="study-photo-original" class="photo-original" target="_blank" rel="noopener noreferrer">Eredeti méretű kép megnyitása</a>
+</dialog>
+<script>"use strict";
 
 const byId = id => document.getElementById(id);
 const cities = JSON.parse(byId("city-data").textContent);
@@ -635,6 +671,8 @@ let gameCounties = false;
 let summaryHome = null;
 let summaryResult = null;
 let studyCity = null;
+let studyPhotos = null;
+let studyPhotosRequest = null;
 const pointers = new Map();
 let dragOrigin = null;
 let dragged = false;
@@ -1415,8 +1453,136 @@ function fitSummaryMap() {
   showSummaryResult(summaryResult);
 }
 
+// A képadatok nem szükségesek a játékhoz; csak a Tanulás nézet kéri le őket.
+function validStudyImageURL(value) {
+  if (typeof value !== "string") return false;
+  if (/^\.\/images\/[a-zA-Z0-9_/-]+\.(webp|jpe?g|png)$/i.test(value)) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && ["upload.wikimedia.org", "thumb.wikimedia.org"].includes(url.hostname);
+  } catch { return false; }
+}
+
+async function loadStudyPhotos() {
+  if (studyPhotos || studyPhotosRequest) return studyPhotosRequest;
+  studyPhotosRequest = (async () => {
+    try {
+      const records = await fetchJSON("./data/telepuleskepek.json");
+      if (!Array.isArray(records)) throw new Error("Érvénytelen képadatállomány.");
+      const available = new Map();
+      const names = new Set(cities.map(city => city.name));
+      for (const photo of records) {
+        if (!photo || !names.has(photo.city) || available.has(photo.city) ||
+            ![photo.thumbnail, photo.large, photo.original].every(validStudyImageURL) ||
+            ![photo.caption, photo.alt, photo.author, photo.license].every(v => typeof v === "string" && v.trim()) ||
+            !Number.isInteger(photo.width) || photo.width < 1 || !Number.isInteger(photo.height) || photo.height < 1) continue;
+        try {
+          const source = new URL(photo.source), license = new URL(photo.licenseUrl);
+          if (source.protocol !== "https:" || source.hostname !== "commons.wikimedia.org" ||
+              license.protocol !== "https:" || license.hostname !== "creativecommons.org") continue;
+        } catch { continue; }
+        available.set(photo.city, photo);
+      }
+      studyPhotos = available;
+      if (state.phase === "study" && studyCity) renderStudyPhoto(studyCity);
+    } catch (error) {
+      console.warn("A településképek nem érhetők el; a szöveges bemutatók használhatók.", error);
+    } finally { studyPhotosRequest = null; }
+  })();
+  return studyPhotosRequest;
+}
+
+function photoCredit(element, photo) {
+  const link = (label, href) => {
+    const a = document.createElement("a");
+    a.textContent = label;
+    a.href = href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  };
+  element.replaceChildren("Fotó: " + photo.author + " · ", link(photo.license, photo.licenseUrl), " · ", link("Forrás", photo.source));
+}
+
+function openStudyPhoto(photo) {
+  const dialog = byId("study-photo-dialog");
+  byId("study-photo-title").textContent = photo.city;
+  byId("study-photo-caption").textContent = photo.caption;
+  photoCredit(byId("study-photo-credit"), photo);
+  byId("study-photo-original").href = photo.original;
+  const image = document.createElement("img");
+  image.alt = photo.alt;
+  image.referrerPolicy = "no-referrer";
+  const large = byId("study-photo-large");
+  large.replaceChildren(image);
+  image.onerror = () => {
+    if (image.parentNode !== large) return;
+    if (image.src !== new URL(photo.original, location.href).href) image.src = photo.original;
+    else large.replaceChildren("A nagyított kép nem tölthető be. Az eredeti kép hivatkozása alább érhető el.");
+  };
+  image.src = photo.large;
+  if (!dialog.open) dialog.showModal();
+}
+
+function clearStudyPhoto() {
+  const dialog = byId("study-photo-dialog");
+  if (dialog.open) dialog.close();
+  byId("study-photo-large").replaceChildren();
+  const container = byId("study-photo-container");
+  container.hidden = true;
+  container.replaceChildren();
+  byId("study-popup").classList.remove("has-photo");
+}
+
+function renderStudyPhoto(city) {
+  clearStudyPhoto();
+  const photo = studyPhotos?.get(city.name);
+  if (!photo) return;
+  const container = byId("study-photo-container");
+  const figure = document.createElement("figure");
+  figure.className = "study-photo";
+  const anchor = document.createElement("a");
+  anchor.className = "study-photo-link";
+  anchor.href = photo.large;
+  anchor.target = "_blank";
+  anchor.rel = "noopener noreferrer";
+  anchor.setAttribute("aria-label", city.name + " fényképének nagyítása");
+  anchor.title = "Kattints a kép nagyításához";
+  anchor.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof byId("study-photo-dialog").showModal !== "function") return;
+    event.preventDefault();
+    openStudyPhoto(photo);
+  });
+  const image = document.createElement("img");
+  image.alt = photo.alt;
+  image.decoding = "async";
+  image.referrerPolicy = "no-referrer";
+  const caption = document.createElement("figcaption");
+  caption.textContent = photo.caption;
+  const credit = document.createElement("div");
+  credit.className = "photo-credit";
+  photoCredit(credit, photo);
+  anchor.append(image);
+  figure.append(anchor, caption, credit);
+  container.append(figure);
+  image.onload = () => {
+    if (studyCity !== city || !container.contains(image)) return;
+    container.hidden = false;
+    byId("study-popup").classList.add("has-photo");
+    scheduleDraw();
+  };
+  image.onerror = () => {
+    if (studyCity !== city || !container.contains(image)) return;
+    // Egy hibás kép nem akadályozhatja a szöveges bemutatót.
+    if (image.src !== new URL(photo.original, location.href).href) image.src = photo.original;
+    else { container.hidden = true; container.replaceChildren(); byId("study-popup").classList.remove("has-photo"); scheduleDraw(); }
+  };
+  image.src = photo.thumbnail;
+}
+
 function closeStudyPopup() {
   studyCity = null;
+  clearStudyPhoto();
   byId("study-popup").hidden = true;
 }
 
@@ -1433,9 +1599,18 @@ function drawStudyMap() {
   const popup = byId("study-popup");
   const above = point.y >= size.height / 2;
   popup.style.left = clamp(point.x - popup.offsetWidth / 2, 8, size.width - popup.offsetWidth - 8) + "px";
-  popup.style.top = (point.y + (above ? -13 : 13)) + "px";
-  popup.style.transform = above ? "translateY(-100%)" : "none";
-  popup.style.maxHeight = ((above ? point.y : size.height - point.y) - 21) + "px";
+  if (popup.classList.contains("has-photo")) {
+    // Képpel több hely kell: szükség esetén a térkép keretén belül görgethető a bemutató.
+    popup.style.maxHeight = Math.max(0, size.height - 16) + "px";
+    popup.style.transform = "none";
+    const height = popup.offsetHeight;
+    const top = above ? point.y - 13 - height : point.y + 13;
+    popup.style.top = clamp(top, 8, Math.max(8, size.height - height - 8)) + "px";
+  } else {
+    popup.style.top = (point.y + (above ? -13 : 13)) + "px";
+    popup.style.transform = above ? "translateY(-100%)" : "none";
+    popup.style.maxHeight = ((above ? point.y : size.height - point.y) - 21) + "px";
+  }
   drawMarker(point, "#195a49", 8, false);
 }
 
@@ -1450,6 +1625,7 @@ function showStudyCity(city, zoomToCity = false) {
   studyCity = city;
   byId("study-city-name").textContent = city.name;
   byId("study-city-text").textContent = city.study;
+  renderStudyPhoto(city);
   const popup = byId("study-popup");
   popup.hidden = false;
   popup.scrollTop = 0;
@@ -1514,6 +1690,7 @@ function setStudyMode(active) {
   resizeMap();
   resetMap();
   (active ? title : byId("open-study")).focus();
+  if (active) loadStudyPhotos();
 }
 
 function returnHome() {
@@ -1875,6 +2052,14 @@ byId("close-study-popup").addEventListener("click", () => {
   scheduleDraw();
   canvas.focus({ preventScroll: true });
 });
+byId("study-photo-close").addEventListener("click", () => byId("study-photo-dialog").close());
+byId("study-photo-dialog").addEventListener("click", event => {
+  if (event.target === event.currentTarget) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close();
+  }
+});
+byId("study-photo-dialog").addEventListener("close", () => byId("study-photo-large").replaceChildren());
 byId("study-popup").addEventListener("keydown", event => {
   if (event.key === "Escape") byId("close-study-popup").click();
 });

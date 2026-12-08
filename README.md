@@ -21,7 +21,7 @@ Mindkét térképen külön kapcsolható a **Megyehatárok** réteg, amely a hat
 
 Ha elakadsz, feladványonként egyszer teljes segítséget kérhetsz. Ekkor a topográfiai útmutató mellett Magyarország megyehatárai és a megyék nevei is megjelennek. A teljes segítség csak az adott feladványra érvényes.
 
-A játék végén térképen és táblázatban is áttekintheted az eredményeidet.
+A játék végén térképen és eredménylistában is áttekintheted az eredményeidet.
 
 ## Tanulás
 
@@ -29,6 +29,7 @@ A játék önálló tanulási felületet is tartalmaz, ahol mind a 70 települé
 
 - Interaktív térkép településjelölőkkel.
 - Rövid településbemutatók.
+- A képanyaggal rendelkező településekhez nagyítható fényképek, földrajzi képaláírások és forráshivatkozások.
 - Magyar ábécérendbe rendezett településlista.
 - Szabadon kapcsolható megyehatárok és megyenevek.
 - Időkorlát és pontozás nélküli gyakorlás.
@@ -75,7 +76,7 @@ Az alkalmazás tanórai és önálló otthoni gyakorlásra egyaránt használhat
 - Asztali számítógépen, laptopon, táblagépen és mobiltelefonon is használható.
 - A térképek nagyíthatók és mozgathatók.
 - Teljes képernyős megjelenítést is támogat.
-- Az online alaptérképek betöltéséhez internetkapcsolat szükséges.
+- Az online alaptérképek és a külső forrásból megjelenített településfotók betöltéséhez internetkapcsolat szükséges.
 
 ## Térképi adatok és források
 
@@ -87,6 +88,8 @@ Az alkalmazás tanórai és önálló otthoni gyakorlásra egyaránt használhat
 A megyehatárok 2026. december 7-i OpenStreetMap-adatokból, geometriai egyszerűsítéssel készültek.
 
 A településekhez kapcsolódó további forráshivatkozások a játék végén érhetők el.
+
+A Tanulás nézet fényképeinek forrása a [Wikimedia Commons](https://commons.wikimedia.org/). A képek mellett külön szerepel a szerző, a felhasználási licenc és az eredeti kép adatlapjára mutató hivatkozás. A képek az egyedileg feltüntetett licenc szerint használhatók fel.
 
 ---
 
