@@ -402,7 +402,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
               <li><span class="rule-icon" aria-hidden="true">⌖</span><span>Minél közelebb kattintasz a célponthoz, annál több pontot kapsz.</span></li>
               <li><span class="rule-icon" aria-hidden="true">◷</span><span>A gyorsaság is számít!</span></li>
               <li><span class="rule-icon" aria-hidden="true">×2</span><span>Dupla pont jár, ha a feladvány során végig vaktérképet használsz.</span></li>
-              <li><span class="rule-icon" aria-hidden="true">+</span><span>Ha elakadsz, segítséget kérhetsz. Ekkor topográfiai útmutatót kapsz, és megjelennek a megyehatárok és a megyenevek. A segítség 25%-kal csökkenti a megszerzett pontot.</span></li>
+              <li><span class="rule-icon" aria-hidden="true">+</span><span>A megyehatárok megjelenítése 25%-os, a teljes segítség (topográfiai útmutató, megyehatárok és megyenevek) 50%-os pontlevonással jár.</span></li>
             </ul>
             <button type="button" class="button button-primary wide" id="start" disabled>Játék indítása</button>
             <p class="data-status" id="game-data-status" role="status">A feladványok betöltése…</p>
@@ -440,7 +440,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
             <a class="summary-map-link" href="#map-title">Ugrás az eredménytérképre</a>
             <dl class="summary-stats">
               <div><dt>Átlagos eltérés</dt><dd id="summary-distance"></dd></div>
-              <div><dt>Kért segítség</dt><dd id="summary-hints"></dd></div>
+              <div><dt>Segítséggel</dt><dd id="summary-hints"></dd></div>
             </dl>
             <div class="results-wrap">
               <table class="results">
@@ -455,14 +455,12 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
         <section class="map-panel panel" aria-labelledby="map-title">
           <div class="map-heading">
             <h2 id="map-title" tabindex="-1">Magyarország</h2>
-            <div class="map-choice" role="group" aria-label="Alaptérkép választása">
+            <div class="map-choice" role="group" aria-label="Térkép beállításai">
               <button type="button" id="choose-white" aria-pressed="false">Kontúrtérkép · ×2</button>
               <button type="button" id="choose-osm" aria-pressed="true">Normál térkép · ×1</button>
-            </div>
-            <div class="map-choice" id="study-county-control" hidden>
               <button type="button" id="toggle-counties" aria-pressed="false" aria-describedby="county-status" disabled>Megyehatárok</button>
-              <p class="data-status" id="county-status" role="status">A megyehatárok betöltése…</p>
             </div>
+            <p class="data-status" id="county-status" role="status">A megyehatárok betöltése…</p>
           </div>
           <div class="map-mode" aria-live="polite">
             <span id="map-status"></span>
@@ -512,9 +510,9 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
         <details id="scoring">
           <summary>Pontozás</summary>
           <p>A célponttól legfeljebb 500 méterre a pontosság 100 alappontot ér. Ennél nagyobb eltérésnél a célponttól mért légvonalbeli távolság kilométerenként 4 pontot von le. Például 5 km eltérés 80, 10 km 60 alappontot ér. 25 km-től a pontossági pont 0.</p>
-          <p>Feladványonként egyszer kérhetsz segítséget. Ekkor a település földrajzi fekvésére vonatkozó útmutató, valamint a megyehatárok és a megyenevek jelennek meg. A segítség igénybevétele esetén az egyébként megszerezhető pontszám 75%-a jár.</p>
+          <p>A Megyehatárok kapcsoló mindkét térképen megjeleníti a határvonalakat, megyenevek nélkül. Használatakor az egyébként megszerezhető pontszám 75%-a jár. A teljes segítség feladványonként egyszer kérhető: topográfiai útmutatót, megyehatárokat és megyeneveket ad, ekkor a pontszám 50%-a jár. A két levonás nem adódik össze. A megyehatárok kikapcsolása nem állítja vissza az adott feladvány eredeti szorzóját.</p>
           <p>A válaszidő miatti levonás 30 másodpercig 0%. Ezután egyenletesen nő: minden további 30 másodperc 10 százalékponttal növeli a levonást. A levonás 180 másodpercnél éri el az 50%-os maximumot, és ennél hosszabb válaszidő esetén sem nő tovább.</p>
-          <p>A segítség és az idő figyelembevétele után jár a térképszorzó. Ha egy feladvány alatt végig vaktérképet használsz, ×2. A segítségként megjelenő megyehatárok és megyenevek mellett is megmarad a ×2 szorzó. Amint megjelenik a Normál térkép, az adott feladvány ×1-gyel számít akkor is, ha visszaváltasz. Az oldal a Normál térképpel nyílik meg. A kiválasztott térképmód a következő feladványoknál és az eredménytérképen is megmarad.</p>
+          <p>Ha egy feladvány alatt végig vaktérképet használsz, a térképszorzó ×2. Amint megjelenik a Normál térkép, az adott feladvány térképszorzója ×1 marad akkor is, ha visszaváltasz. A feladványszorzó a térképszorzó és a segítség mértékének együttes hatását mutatja. Segítség nélkül, megyehatárokkal, illetve teljes segítséggel a maximális pontszám a Kontúrtérképen 200, 150, illetve 100 pont; a Normál térképen 100, 75, illetve 50 pont. Az oldal a Normál térképpel nyílik meg. A térképtípust és a Megyehatárok kapcsolót már játék előtt beállíthatod; az utolsó választás a következő feladványra is megmarad. A teljes segítség csak az adott feladványra érvényes.</p>
         </details>
         <details id="sources">
           <summary>Források</summary>
@@ -606,7 +604,9 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 const byId = id => document.getElementById(id);
 const cities = JSON.parse(byId("city-data").textContent);
 const roundSize = 8;
-const hintFactors = [1, 0.75];
+const hintFactors = [1, 0.75, 0.5];
+const hintLabels = ["Segítség nélkül", "Megyehatárokkal (−25%)", "Teljes segítséggel (−50%)"];
+const factorNumber = new Intl.NumberFormat("hu-HU", { maximumFractionDigits: 2 });
 const fullAccuracyKm = 0.5;
 const pointsPerKm = 4;
 const timeGraceSeconds = 30;
@@ -630,6 +630,7 @@ let gameCities;
 let countyLayer;
 let countyLoadFailed = false;
 let studyCounties = false;
+let gameCounties = false;
 let summaryHome = null;
 let summaryResult = null;
 let studyCity = null;
@@ -826,9 +827,10 @@ async function loadCountyLayer() {
     countyLoadFailed = true;
     console.error("A megyei réteg betöltése sikertelen.", error);
   }
-  byId("toggle-counties").disabled = !countyLayer;
   byId("county-status").textContent = countyLayer ? "" : "A megyehatárok betöltése sikertelen.";
+  updateCountyControl();
   if (state.phase === "round") updateHintButton();
+  scheduleDraw();
 }
 const baseScale = () => Math.min(size.width / 5.2, size.height / 3.42);
 const mapScale = () => baseScale() * viewport.zoom;
@@ -1200,7 +1202,7 @@ const countyLabelOffsets = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5]
   .flatMap(dy => [0, -1, 1, -2, 2, -3, 3, -4, 4].map(dx => ({ dx, dy })))
   .sort((a, b) => Math.hypot(a.dx, a.dy) - Math.hypot(b.dx, b.dy));
 
-function drawCountyLayer() {
+function drawCountyLayer(showNames) {
   const scale = mapScale();
   context.save();
   context.translate(size.width / 2, size.height / 2);
@@ -1212,6 +1214,7 @@ function drawCountyLayer() {
   context.setLineDash([4 / scale, 3 / scale]);
   context.stroke(countyLayer.path);
   context.restore();
+  if (!showNames) return;
 
   context.save();
   const fontSize = size.width < 460 ? 10.5 : size.width < 700 ? 11.5 : 12.5;
@@ -1266,10 +1269,17 @@ function drawMap() {
   context.setTransform(size.ratio, 0, 0, size.ratio, 0, 0);
   context.clearRect(0, 0, size.width, size.height);
   if (basemapView === "offline") drawOfflineMap();
-  const showCounties = Boolean(countyLayer && (state.phase === "study" ? studyCounties :
-    (state.phase === "round" || state.phase === "answer") && state.hints));
+  const study = state.phase === "study";
+  const fullHelp = (state.phase === "round" || state.phase === "answer") && state.hints === 2;
+  const showCounties = Boolean(countyLayer && (study ? studyCounties : gameCounties || fullHelp));
   byId("attribution-counties").hidden = !showCounties;
-  if (showCounties) drawCountyLayer();
+  if (showCounties) {
+    drawCountyLayer(study || fullHelp);
+    if (state.phase === "round" && state.hints === 0) {
+      state.hints = 1;
+      updateHintButton();
+    }
+  }
   const result = summaryResult ?? state.result;
   if (state.phase === "study") drawStudyMap();
   else if (state.phase === "summary" && !summaryResult) drawSummaryResults();
@@ -1485,8 +1495,7 @@ function fillStudyList() {
 function setStudyMode(active) {
   state.phase = active ? "study" : "intro";
   studyCounties = false;
-  byId("study-county-control").hidden = !active;
-  byId("toggle-counties").setAttribute("aria-pressed", "false");
+  updateCountyControl();
   pendingMapTap = null;
   closeStudyPopup();
   byId("game").classList.toggle("game", !active);
@@ -1550,17 +1559,27 @@ function updateTotal() {
   return points;
 }
 
+function updateCountyControl() {
+  const button = byId("toggle-counties");
+  const study = state.phase === "study";
+  const fullHelp = (state.phase === "round" || state.phase === "answer") && state.hints === 2;
+  button.disabled = !countyLayer || fullHelp;
+  button.setAttribute("aria-pressed", String(study ? studyCounties : gameCounties || fullHelp));
+  button.title = fullHelp ? "A teljes segítség része; a következő feladványra az önálló beállítás marad meg." : "";
+}
+
 function updateHintButton() {
   const button = byId("hint");
   const multiplier = state.labeledMapUsed ? 1 : 2;
   const max = 100 * hintFactors[state.hints] * multiplier;
   byId("round-limit").textContent = "Max. " + max + " pont";
-  button.disabled = Boolean(state.hints) || !countyLayer;
-  if (state.hints) button.textContent = "Segítség megjelenítve";
-  else if (countyLayer) button.textContent = "Segítség kérése · max. " + (100 * hintFactors[1] * multiplier) + " pont";
+  button.disabled = state.hints === 2 || !countyLayer;
+  if (state.hints === 2) button.textContent = "Segítség megjelenítve";
+  else if (countyLayer) button.textContent = "Segítség kérése · max. " + (100 * hintFactors[2] * multiplier) + " pont";
   else button.textContent = countyLoadFailed ? "A segítség nem érhető el" : "A segítség betöltése…";
   byId("map-factor").hidden = false;
-  byId("map-factor").textContent = "Feladványszorzó ×" + multiplier;
+  byId("map-factor").textContent = "Feladványszorzó ×" + factorNumber.format(multiplier * hintFactors[state.hints]);
+  updateCountyControl();
 }
 
 function newRound() {
@@ -1584,6 +1603,7 @@ function newRound() {
   byId("map-operation").hidden = false;
   updateHintButton();
   resetMap();
+  drawMap();
   byId("round-title").focus({ preventScroll: true });
   if (narrowScreen.matches) byId("round").scrollIntoView({ block: "nearest" });
   state.started = performance.now();
@@ -1603,8 +1623,8 @@ function startGame() {
 }
 
 function requestHint() {
-  if (state.phase !== "round" || state.hints || !countyLayer) return;
-  state.hints = 1;
+  if (state.phase !== "round" || state.hints === 2 || !countyLayer) return;
+  state.hints = 2;
   byId("hint-text").textContent = state.deck[state.index].hint;
   updateHintButton();
   scheduleDraw();
@@ -1632,8 +1652,8 @@ function submit(guess, viaKeyboard = false, answeredAt = performance.now()) {
   byId("answer-accuracy").textContent = number.format(result.accuracy) + "%";
   byId("answer-time").textContent = number.format(seconds) + " mp";
   byId("answer-points").textContent = number.format(result.points);
-  byId("answer-map-factor").textContent = "Térképszorzó ×" + multiplier +
-    (result.hints ? " · Segítséggel (−25%)" : " · Segítség nélkül");
+  byId("answer-map-factor").textContent = "Feladványszorzó ×" + factorNumber.format(multiplier * hintFactors[result.hints]) +
+    " · " + hintLabels[result.hints];
   byId("next").textContent = state.index === state.deck.length - 1 ? "Eredmény megtekintése" : "Következő feladvány";
   byId("answer").hidden = false;
   byId("map-legend").hidden = false;
@@ -1646,6 +1666,7 @@ function submit(guess, viaKeyboard = false, answeredAt = performance.now()) {
 
 function showSummary() {
   state.phase = "summary";
+  updateCountyControl();
   byId("reset-map").title = "Az összes eredmény megjelenítése";
   byId("reset-map").setAttribute("aria-label", "Az összes eredmény megjelenítése");
   byId("map-legend").hidden = false;
@@ -1656,7 +1677,7 @@ function showSummary() {
   // A későbbi ranglistán pontegyenlőségnél a kisebb, kerekítetlen átlagos eltérés dönt.
   const average = state.results.reduce((sum, item) => sum + item.distance, 0) / state.results.length;
   byId("summary-distance").textContent = formatDistance(average);
-  byId("summary-hints").textContent = state.results.reduce((sum, item) => sum + item.hints, 0);
+  byId("summary-hints").textContent = state.results.filter(item => item.hints > 0).length;
   const rows = state.results.map((item, index) => {
     const row = document.createElement("tr");
     const badge = document.createElement("span");
@@ -1677,13 +1698,14 @@ function showSummary() {
     if (item.hints) {
       const hint = document.createElement("span");
       hint.className = "result-hint";
-      hint.textContent = "Segítséggel";
+      hint.textContent = hintLabels[item.hints];
       cityCell.append(hint);
     }
     row.insertCell().textContent = formatDistance(item.distance);
     row.insertCell().textContent = number.format(item.seconds);
     const points = number.format(item.points);
-    row.insertCell().textContent = item.multiplier === 2 ? points + " (×2)" : points;
+    const factor = item.multiplier * hintFactors[item.hints];
+    row.insertCell().textContent = points + " (×" + factorNumber.format(factor) + ")";
     return row;
   });
   byId("results").replaceChildren(...rows);
@@ -1849,10 +1871,11 @@ byId("next").addEventListener("click", nextRound);
 byId("choose-white").addEventListener("click", () => selectMapMode("white"));
 byId("choose-osm").addEventListener("click", () => selectMapMode("osm"));
 byId("choose-offline").addEventListener("click", () => selectMapMode("offline"));
-byId("toggle-counties").addEventListener("click", event => {
-  if (state.phase !== "study" || !countyLayer) return;
-  studyCounties = !studyCounties;
-  event.currentTarget.setAttribute("aria-pressed", String(studyCounties));
+byId("toggle-counties").addEventListener("click", () => {
+  if (!countyLayer || byId("toggle-counties").disabled) return;
+  if (state.phase === "study") studyCounties = !studyCounties;
+  else gameCounties = !gameCounties;
+  updateCountyControl();
   scheduleDraw();
 });
 byId("zoom-in").addEventListener("click", () => zoomMap(1.45));

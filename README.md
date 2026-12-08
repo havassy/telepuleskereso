@@ -15,9 +15,11 @@ Minél pontosabb a jelölés és minél gyorsabb a válasz, annál több pontot 
 Kétféle térkép közül választhatsz:
 
 - **Normál térkép (×1)** – feliratokkal ellátott OpenStreetMap.
-- **Kontúrtérkép (×2)** – földrajzi nevek nélküli térkép, amelyen az utak és a vizek is láthatók.
+- **Kontúrtérkép (×2)** – földrajzi nevek nélküli alaptérkép, amelyen az utak és a vizek is láthatók.
 
-Ha elakadsz, feladványonként egyszer segítséget kérhetsz. Ekkor egy topográfiai útmutató mellett Magyarország megyehatárai és a megyék nevei is megjelennek.
+Mindkét térképen külön kapcsolható a **Megyehatárok** réteg, amely a határvonalakat megyenevek nélkül jeleníti meg. A térképtípust és a megyehatárokat már a játék indítása előtt beállíthatod, és játék közben is változtathatsz rajtuk. A következő feladvány az utolsó beállításokkal indul.
+
+Ha elakadsz, feladványonként egyszer teljes segítséget kérhetsz. Ekkor a topográfiai útmutató mellett Magyarország megyehatárai és a megyék nevei is megjelennek. A teljes segítség csak az adott feladványra érvényes.
 
 A játék végén térképen és táblázatban is áttekintheted az eredményeidet.
 
@@ -37,11 +39,22 @@ A pontszámot a térképi jelölés pontossága, a válaszidő, a segítség ig�
 
 | Szempont | Pontozási szabály |
 |---|---|
-| Pontosság | 500 méteres eltérésig 100 alappont, ennél nagyobb eltérésnél kilométerenként 4 pont levonás. |
-| Válaszidő | 30 másodpercig nincs levonás, utána fokozatosan növekszik, 180 másodpercnél eléri az 50%-ot. |
-| Segítség | 25%-os pontlevonás. |
-| Normál térkép | Egyszeres pontszám. |
-| Kontúrtérkép | Kétszeres pontszám, ha a feladvány során végig feliratmentes alaptérképet használsz. |
+| Pontosság | 500 méteres eltérésig 100 alappont, ennél nagyobb eltérésnél a célponttól mért távolság kilométerenként 4 pont levonásával jár. 25 km-től 0 alappont. |
+| Válaszidő | 30 másodpercig nincs levonás, utána fokozatosan növekszik, 180 másodpercnél eléri az 50%-os maximumot. |
+| Megyehatárok | 25%-os pontlevonás. |
+| Teljes segítség | 50%-os pontlevonás (nem adódik hozzá a megyehatárok miatti levonás). |
+| Normál térkép | Egyszeres térképszorzó. |
+| Kontúrtérkép | Kétszeres térképszorzó, ha a feladvány során végig feliratmentes alaptérképet használsz. |
+
+A feladványonként elérhető maximális pontszám:
+
+| Segítségi fokozat | Normál térkép | Kontúrtérkép |
+|---|---:|---:|
+| Segítség nélkül | 100 (×1) | 200 (×2) |
+| Megyehatárokkal | 75 (×0,75) | 150 (×1,5) |
+| Teljes segítséggel | 50 (×0,5) | 100 (×1) |
+
+A feladványszorzó a térképszorzó és a segítség együttes hatását mutatja. Az adott feladványnál már megjelenített normál térkép vagy megyehatárok hatása a pontszámra visszaváltással, illetve kikapcsolással nem szüntethető meg. A következő feladványban az utoljára választott térképtípus és az önálló Megyehatárok kapcsoló beállítása érvényesül.
 
 A maximálisan elérhető pontszám egy játékban **1600 pont**.
 
