@@ -152,25 +152,29 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 .summary-score strong { font-size: 2rem; color: var(--green-dark); }
 .summary-score span { color: var(--muted); }
 .summary-map-link { display: none; }
-.summary-stats { grid-template-columns: 1fr 1fr; }
-.results-wrap { overflow-x: auto; margin: 16px 0; }
-.results { width: 100%; border-collapse: collapse; font-size: .83rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.results th, .results td { border-bottom: 1px solid var(--stroke); padding: 5px 4px; text-align: right; }
-.results th:first-child, .results td:first-child { text-align: left; }
-.results td:first-child { white-space: normal; overflow-wrap: anywhere; }
-.results thead { color: var(--muted); }
+.summary-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.summary-stats > div { display: flex; flex-direction: column; min-width: 0; }
+.summary-stats dt { flex: 1; overflow-wrap: anywhere; }
+.results { list-style: none; padding: 0; margin: 16px 0; font-size: .83rem; font-variant-numeric: tabular-nums; }
+.result-item { padding: 8px 0; border-top: 1px solid var(--stroke); }
+.result-item:last-child { border-bottom: 1px solid var(--stroke); }
+.result-main { display: flex; align-items: baseline; gap: 6px; }
 .result-number {
   display: inline-grid;
   place-items: center;
+  flex: 0 0 1.35em;
   width: 1.35em;
   height: 1.35em;
-  margin-right: .4em;
   border-radius: 50%;
   background: #195a49;
   color: #fff;
   font-weight: 700;
 }
-.result-hint { display: block; color: var(--gold); font-size: .74rem; }
+.result-city { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; font-weight: 650; }
+.result-points { flex: 0 0 auto; white-space: nowrap; font-weight: 700; }
+.result-detail { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1px 8px; margin-top: 3px; font-size: .75rem; color: var(--muted); }
+.result-metrics { white-space: nowrap; }
+.result-hint { color: var(--gold); margin-left: auto; }
 
 .map-panel { overflow: hidden; min-width: 0; }
 .map-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 13px; border-bottom: 1px solid var(--stroke); }
@@ -440,14 +444,10 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
             <a class="summary-map-link" href="#map-title">Ugrás az eredménytérképre</a>
             <dl class="summary-stats">
               <div><dt>Átlagos eltérés</dt><dd id="summary-distance"></dd></div>
-              <div><dt>Segítséggel</dt><dd id="summary-hints"></dd></div>
+              <div><dt>Csak megyehatár</dt><dd id="summary-counties"></dd></div>
+              <div><dt>Teljes segítség</dt><dd id="summary-hints"></dd></div>
             </dl>
-            <div class="results-wrap">
-              <table class="results">
-                <thead><tr><th scope="col">Település</th><th scope="col">Eltérés</th><th scope="col">Idő (mp)</th><th scope="col">Pont</th></tr></thead>
-                <tbody id="results"></tbody>
-              </table>
-            </div>
+            <ol class="results" id="results" aria-label="Feladványok eredményei" role="list"></ol>
             <button type="button" class="button button-primary wide" id="restart">Új kör</button>
           </div>
         </section>
@@ -1677,15 +1677,21 @@ function showSummary() {
   // A későbbi ranglistán pontegyenlőségnél a kisebb, kerekítetlen átlagos eltérés dönt.
   const average = state.results.reduce((sum, item) => sum + item.distance, 0) / state.results.length;
   byId("summary-distance").textContent = formatDistance(average);
-  byId("summary-hints").textContent = state.results.filter(item => item.hints > 0).length;
+  const count = state.results.length;
+  byId("summary-counties").textContent = state.results.filter(item => item.hints === 1).length + " / " + count;
+  byId("summary-hints").textContent = state.results.filter(item => item.hints === 2).length + " / " + count;
   const rows = state.results.map((item, index) => {
-    const row = document.createElement("tr");
+    const row = document.createElement("li");
+    row.className = "result-item";
+    const main = document.createElement("div");
+    main.className = "result-main";
     const badge = document.createElement("span");
     badge.className = "result-number";
     badge.textContent = String(index + 1);
     const link = document.createElement("a");
     link.href = "#map-title";
     link.textContent = item.city.name;
+    link.className = "result-city";
     link.addEventListener("click", event => {
       event.preventDefault();
       showSummaryResult(item);
@@ -1693,19 +1699,25 @@ function showSummary() {
       mapTitle.focus({ preventScroll: true });
       mapTitle.scrollIntoView({ block: narrowScreen.matches ? "start" : "nearest" });
     });
-    const cityCell = row.insertCell();
-    cityCell.append(badge, link);
+    const points = document.createElement("span");
+    points.className = "result-points";
+    points.textContent = number.format(item.points) + " pont";
+    main.append(badge, link, points);
+    const detail = document.createElement("div");
+    detail.className = "result-detail";
+    const metrics = document.createElement("span");
+    metrics.className = "result-metrics";
+    const factor = item.multiplier * hintFactors[item.hints];
+    metrics.textContent = formatDistance(item.distance) + " · " + number.format(item.seconds) + " mp · ×" + factorNumber.format(factor);
+    metrics.setAttribute("aria-label", "Eltérés: " + formatDistance(item.distance) + ", idő: " + number.format(item.seconds) + " másodperc, szorzó: " + factorNumber.format(factor));
+    detail.append(metrics);
     if (item.hints) {
       const hint = document.createElement("span");
       hint.className = "result-hint";
-      hint.textContent = hintLabels[item.hints];
-      cityCell.append(hint);
+      hint.textContent = item.hints === 1 ? "Megyehatárok" : "Teljes segítség";
+      detail.append(hint);
     }
-    row.insertCell().textContent = formatDistance(item.distance);
-    row.insertCell().textContent = number.format(item.seconds);
-    const points = number.format(item.points);
-    const factor = item.multiplier * hintFactors[item.hints];
-    row.insertCell().textContent = points + " (×" + factorNumber.format(factor) + ")";
+    row.append(main, detail);
     return row;
   });
   byId("results").replaceChildren(...rows);
