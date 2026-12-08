@@ -37,7 +37,7 @@ A pontszámot a térképi jelölés pontossága, a válaszidő, a segítség ig�
 
 | Szempont | Pontozási szabály |
 |---|---|
-| Pontosság | 100 méteres eltérésig 100 alappont, ennél nagyobb eltérésnél kilométerenként 4 pont levonás. |
+| Pontosság | 500 méteres eltérésig 100 alappont, ennél nagyobb eltérésnél kilométerenként 4 pont levonás. |
 | Válaszidő | 30 másodpercig nincs levonás, utána fokozatosan növekszik, 180 másodpercnél eléri az 50%-ot. |
 | Segítség | 25%-os pontlevonás. |
 | Normál térkép | Egyszeres pontszám. |
