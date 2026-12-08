@@ -511,7 +511,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
       <div class="notes" id="game-notes">
         <details id="scoring">
           <summary>Pontozás</summary>
-          <p>A célponttól legfeljebb 100 méterre a pontosság 100 alappontot ér. Ennél nagyobb eltérésnél a célponttól mért légvonalbeli távolság kilométerenként 4 pontot von le. Például 5 km eltérés 80, 10 km 60 alappontot ér. 25 km-től a pontossági pont 0.</p>
+          <p>A célponttól legfeljebb 500 méterre a pontosság 100 alappontot ér. Ennél nagyobb eltérésnél a célponttól mért légvonalbeli távolság kilométerenként 4 pontot von le. Például 5 km eltérés 80, 10 km 60 alappontot ér. 25 km-től a pontossági pont 0.</p>
           <p>Feladványonként egyszer kérhetsz segítséget. Ekkor a település földrajzi fekvésére vonatkozó útmutató, valamint a megyehatárok és a megyenevek jelennek meg. A segítség igénybevétele esetén az egyébként megszerezhető pontszám 75%-a jár.</p>
           <p>A válaszidő miatti levonás 30 másodpercig 0%. Ezután egyenletesen nő: minden további 30 másodperc 10 százalékponttal növeli a levonást. A levonás 180 másodpercnél éri el az 50%-os maximumot, és ennél hosszabb válaszidő esetén sem nő tovább.</p>
           <p>A segítség és az idő figyelembevétele után jár a térképszorzó. Ha egy feladvány alatt végig vaktérképet használsz, ×2. A segítségként megjelenő megyehatárok és megyenevek mellett is megmarad a ×2 szorzó. Amint megjelenik a Normál térkép, az adott feladvány ×1-gyel számít akkor is, ha visszaváltasz. Az oldal a Normál térképpel nyílik meg. A kiválasztott térképmód a következő feladványoknál és az eredménytérképen is megmarad.</p>
@@ -607,7 +607,7 @@ const byId = id => document.getElementById(id);
 const cities = JSON.parse(byId("city-data").textContent);
 const roundSize = 8;
 const hintFactors = [1, 0.75];
-const fullAccuracyKm = 0.1;
+const fullAccuracyKm = 0.5;
 const pointsPerKm = 4;
 const timeGraceSeconds = 30;
 const maxTimePenaltySeconds = 180;
