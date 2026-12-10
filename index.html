@@ -402,7 +402,46 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 :fullscreen .map-stage { height: clamp(395px, 74vh, 890px); }
 @media (max-width: 690px) {
   :fullscreen .map-stage { height: clamp(295px, 58vh, 530px); }
-}</style>
+}
+
+/* MOBILE-COMPACT-V1: csak mobilos elrendezés. */
+#clue-toggle { display: none; }
+@media (max-width: 690px) {
+  .page:has(#round:not([hidden]), #summary:not([hidden])) .masthead {
+    min-height: 52px; padding: 5px 0; margin-bottom: 8px; flex-wrap: nowrap; gap: 5px;
+  }
+  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand { gap: 5px; min-width: 0; }
+  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand-icon { width: 26px; height: 26px; flex-basis: 26px; border-radius: 7px; }
+  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand-icon i { width: 14px; height: 14px; }
+  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand-icon::before { width: 18px; }
+  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand-icon::after { height: 18px; }
+  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand h1 { font-size: 1rem; }
+  .page:has(#round:not([hidden]), #summary:not([hidden])) .top-actions { gap: 4px; flex-shrink: 0; }
+  .page:has(#round:not([hidden]), #summary:not([hidden])) #fullscreen { width: 44px; min-width: 44px; min-height: 44px; padding: 0; font-size: 0; }
+  .page:has(#round:not([hidden]), #summary:not([hidden])) #fullscreen::before { content: "⛶"; font-size: 1.35rem; }
+  :fullscreen .page:has(#round:not([hidden]), #summary:not([hidden])) #fullscreen::before { content: "×"; }
+  .page:has(#round:not([hidden])) .game { gap: 8px; }
+  .page:has(#round:not([hidden])) .task { padding: 12px; }
+  #round progress { height: 4px; margin: 5px 0 6px; }
+  .round-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  #round h2 { font-size: 1.35rem; }
+  #clue-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 44px; padding: 5px 8px; font-size: .79rem; }
+  #round .lead-clue { margin-top: 6px; }
+  #round .hint-text { margin-top: 8px; }
+  #round .map-instruction { margin: 8px 0 6px; }
+  #round #hint { margin-top: 4px; }
+  .map-heading { display: block; padding: 6px 8px; }
+  .map-heading h2 { margin-bottom: 4px; }
+  .map-choice { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .map-choice button { min-width: 0; min-height: 44px; padding: 4px; font-size: .75rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .map-mode { padding: 4px 8px; min-height: 30px; gap: 3px 8px; }
+  .map-stage { height: clamp(295px, 60vh, 500px); height: clamp(295px, 60dvh, 500px); }
+  .study-popup button { flex-basis: 44px; height: 44px; }
+}
+@media (max-width: 340px) {
+  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand h1 { font-size: .88rem; }
+}
+</style>
 </head>
 <body>
   <div class="page">
@@ -414,7 +453,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
       <div class="top-actions">
         <a id="leave-study" href="#intro-title" hidden>Vissza a játékhoz</a>
         <div class="running-score" id="running-score" hidden><span>Összpont</span><strong id="total-score">0</strong><span> / 1600</span></div>
-        <button type="button" class="button button-outline" id="fullscreen">Teljes képernyő</button>
+        <button type="button" class="button button-outline" id="fullscreen" aria-label="Teljes képernyő" title="Teljes képernyő">Teljes képernyő</button>
       </div>
     </header>
 
@@ -441,10 +480,15 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
           <div id="round" hidden>
             <div class="round-top"><span id="round-number"></span><span id="round-limit"></span></div>
             <progress id="progress" value="0" max="8" aria-label="Haladás"></progress>
-            <h2 id="round-title" tabindex="-1">Melyik település?</h2>
-            <p class="lead-clue" id="lead-clue"></p>
-            <div aria-live="polite"><p class="hint-text" id="hint-text"></p></div>
-            <p class="map-instruction" id="map-instruction">Jelöld be a település központi részét.</p>
+            <div class="round-title-row">
+              <h2 id="round-title" tabindex="-1">Melyik település?</h2>
+              <button type="button" class="button button-outline" id="clue-toggle" aria-controls="round-clue" aria-expanded="true" aria-label="Feladvány elrejtése">Elrejtés</button>
+            </div>
+            <div id="round-clue">
+              <p class="lead-clue" id="lead-clue"></p>
+              <div aria-live="polite"><p class="hint-text" id="hint-text"></p></div>
+              <p class="map-instruction" id="map-instruction">Jelöld be a település központi részét.</p>
+            </div>
             <button type="button" class="button button-hint wide" id="hint" aria-controls="hint-text"></button>
             <section id="answer" class="answer" aria-labelledby="answer-name" hidden>
               <h3 id="answer-name" tabindex="-1"></h3>
@@ -1760,7 +1804,17 @@ function updateHintButton() {
   updateCountyControl();
 }
 
+function setClueCollapsed(collapsed) {
+  const hidden = Boolean(collapsed && narrowScreen.matches);
+  byId("round-clue").hidden = hidden;
+  const toggle = byId("clue-toggle");
+  toggle.setAttribute("aria-expanded", String(!hidden));
+  toggle.setAttribute("aria-label", hidden ? "Feladvány megnyitása" : "Feladvány elrejtése");
+  toggle.textContent = hidden ? "Megnyitás" : "Elrejtés";
+}
+
 function newRound() {
+  setClueCollapsed(false);
   Object.assign(state, { phase: "round", hints: 0, result: null, labeledMapUsed: mapStage.dataset.mapView === "osm" });
   summaryHome = null;
   summaryResult = null;
@@ -1802,6 +1856,7 @@ function startGame() {
 
 function requestHint() {
   if (state.phase !== "round" || state.hints === 2 || !countyLayer) return;
+  setClueCollapsed(false);
   state.hints = 2;
   byId("hint-text").textContent = state.deck[state.index].hint;
   updateHintButton();
@@ -2064,6 +2119,8 @@ byId("study-popup").addEventListener("keydown", event => {
   if (event.key === "Escape") byId("close-study-popup").click();
 });
 byId("restart").addEventListener("click", startGame);
+byId("clue-toggle").addEventListener("click", () => setClueCollapsed(!byId("round-clue").hidden));
+narrowScreen.addEventListener("change", () => setClueCollapsed(false));
 byId("hint").addEventListener("click", requestHint);
 byId("next").addEventListener("click", nextRound);
 byId("choose-white").addEventListener("click", () => selectMapMode("white"));
@@ -2082,7 +2139,10 @@ byId("reset-map").addEventListener("click", resetMap);
 byId("fullscreen").hidden = !document.fullscreenEnabled;
 byId("fullscreen").addEventListener("click", toggleFullscreen);
 document.addEventListener("fullscreenchange", () => {
-  byId("fullscreen").textContent = document.fullscreenElement ? "Kilépés a teljes képernyőből" : "Teljes képernyő";
+  const label = document.fullscreenElement ? "Kilépés a teljes képernyőből" : "Teljes képernyő";
+  byId("fullscreen").textContent = label;
+  byId("fullscreen").setAttribute("aria-label", label);
+  byId("fullscreen").title = label;
 });
 canvas.addEventListener("pointerdown", pointerDown);
 canvas.addEventListener("pointermove", pointerMove);
