@@ -407,19 +407,19 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 /* MOBILE-COMPACT-V1: csak mobilos elrendezés. */
 #clue-toggle { display: none; }
 @media (max-width: 690px) {
-  .page:has(#round:not([hidden]), #summary:not([hidden])) .masthead {
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .masthead {
     min-height: 52px; padding: 5px 0; margin-bottom: 8px; flex-wrap: nowrap; gap: 5px;
   }
-  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand { gap: 5px; min-width: 0; }
-  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand-icon { width: 26px; height: 26px; flex-basis: 26px; border-radius: 7px; }
-  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand-icon i { width: 14px; height: 14px; }
-  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand-icon::before { width: 18px; }
-  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand-icon::after { height: 18px; }
-  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand h1 { font-size: 1rem; }
-  .page:has(#round:not([hidden]), #summary:not([hidden])) .top-actions { gap: 4px; flex-shrink: 0; }
-  .page:has(#round:not([hidden]), #summary:not([hidden])) #fullscreen { width: 44px; min-width: 44px; min-height: 44px; padding: 0; font-size: 0; }
-  .page:has(#round:not([hidden]), #summary:not([hidden])) #fullscreen::before { content: "⛶"; font-size: 1.35rem; }
-  :fullscreen .page:has(#round:not([hidden]), #summary:not([hidden])) #fullscreen::before { content: "×"; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .brand { gap: 5px; min-width: 0; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .brand-icon { width: 26px; height: 26px; flex-basis: 26px; border-radius: 7px; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .brand-icon i { width: 14px; height: 14px; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .brand-icon::before { width: 18px; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .brand-icon::after { height: 18px; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .brand h1 { font-size: 1rem; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .top-actions { gap: 4px; flex-shrink: 0; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) #fullscreen { width: 44px; min-width: 44px; min-height: 44px; padding: 0; font-size: 0; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) #fullscreen::before { content: "⛶"; font-size: 1.35rem; }
+  :fullscreen .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) #fullscreen::before { content: "×"; }
   .page:has(#round:not([hidden])) .game { gap: 8px; }
   .page:has(#round:not([hidden])) .task { padding: 12px; }
   #round progress { height: 4px; margin: 5px 0 6px; }
@@ -439,7 +439,36 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
   .study-popup button { flex-basis: 44px; height: 44px; }
 }
 @media (max-width: 340px) {
-  .page:has(#round:not([hidden]), #summary:not([hidden])) .brand h1 { font-size: .88rem; }
+  .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .brand h1 { font-size: .88rem; }
+}
+/* MOBILE-COMPACT-V2: kompakt válasz és tanulási fejléc. */
+#answer-compact-points, #answer-details-toggle { display: none; }
+@media (max-width: 690px) {
+  #leave-study { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px; font-size: 0; white-space: nowrap; }
+  #leave-study::before { content: "Vissza"; font-size: .79rem; }
+  #round:has(#answer:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 6px; }
+  #round:has(#answer:not([hidden])) .round-top { grid-column: 1; grid-row: 1; align-items: center; gap: 4px; font-size: .75rem; }
+  #round:has(#answer:not([hidden])) .round-title-row { grid-column: 2; grid-row: 1; justify-content: flex-end; }
+  #round:has(#answer:not([hidden])) #round-title { display: none; }
+  #round:has(#answer:not([hidden])) progress { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  #round:has(#answer:not([hidden])) #round-clue { grid-column: 1 / -1; }
+  #answer:not([hidden]) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding-top: 6px; margin-top: 2px; }
+  #answer-name { grid-column: 1 / 3; font-size: 1.45rem; overflow-wrap: anywhere; }
+  #answer-compact-points { grid-column: 3; justify-self: end; display: block; font-size: .91rem; font-weight: 720; color: var(--green-dark); white-space: nowrap; }
+  #answer-distance { grid-column: 1 / -1; margin: 0; font-size: .88rem; }
+  #answer-target, #reveal, #answer-stats, #answer-map-factor { grid-column: 1 / -1; }
+  #answer:not(.details-expanded) :is(#answer-target, #reveal, #answer-stats, #answer-map-factor) { display: none; }
+  #answer-details-toggle { grid-column: 1; display: inline-flex; justify-content: center; align-items: center; justify-self: start; min-height: 44px; padding: 5px 8px; font-size: .79rem; }
+  #answer #next { grid-column: 2 / -1; width: 100%; min-width: 0; min-height: 44px; padding: 6px 9px; font-size: .84rem; }
+  #answer .answer-stats { margin: 6px 0; }
+  #answer .answer-map-factor { margin: 0 0 4px; }
+}
+@media (max-width: 340px) {
+  #round:has(#answer:not([hidden])) .round-top { font-size: .7rem; }
+  #answer #next { font-size: .78rem; padding-inline: 6px; }
+}
+@media (max-width: 690px) and (max-height: 650px) {
+  .page:has(#answer:not([hidden])) .map-stage { height: clamp(245px, 48vh, 320px); height: clamp(245px, 48dvh, 320px); }
 }
 </style>
 </head>
@@ -451,7 +480,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
         <h1>Településkereső</h1>
       </a>
       <div class="top-actions">
-        <a id="leave-study" href="#intro-title" hidden>Vissza a játékhoz</a>
+        <a id="leave-study" href="#intro-title" aria-label="Vissza a játékhoz" title="Vissza a játékhoz" hidden>Vissza a játékhoz</a>
         <div class="running-score" id="running-score" hidden><span>Összpont</span><strong id="total-score">0</strong><span> / 1600</span></div>
         <button type="button" class="button button-outline" id="fullscreen" aria-label="Teljes képernyő" title="Teljes képernyő">Teljes képernyő</button>
       </div>
@@ -492,15 +521,17 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
             <button type="button" class="button button-hint wide" id="hint" aria-controls="hint-text"></button>
             <section id="answer" class="answer" aria-labelledby="answer-name" hidden>
               <h3 id="answer-name" tabindex="-1"></h3>
+              <span id="answer-compact-points"></span>
               <p class="answer-target" id="answer-target"></p>
               <p class="answer-distance" id="answer-distance"></p>
               <p id="reveal" class="reveal"></p>
-              <dl class="answer-stats">
+              <dl class="answer-stats" id="answer-stats">
                 <div><dt>Pontosság</dt><dd id="answer-accuracy"></dd></div>
                 <div><dt>Válaszidő</dt><dd id="answer-time"></dd></div>
                 <div><dt>Körpont</dt><dd id="answer-points"></dd></div>
               </dl>
               <p class="answer-map-factor" id="answer-map-factor"></p>
+              <button type="button" class="button button-outline" id="answer-details-toggle" aria-controls="answer-target reveal answer-stats answer-map-factor" aria-expanded="false">Részletek</button>
               <button type="button" class="button button-primary wide" id="next"></button>
             </section>
           </div>
@@ -1810,11 +1841,38 @@ function setClueCollapsed(collapsed) {
   const toggle = byId("clue-toggle");
   toggle.setAttribute("aria-expanded", String(!hidden));
   toggle.setAttribute("aria-label", hidden ? "Feladvány megnyitása" : "Feladvány elrejtése");
-  toggle.textContent = hidden ? "Megnyitás" : "Elrejtés";
+  toggle.textContent = hidden ? (state.phase === "answer" ? "Feladvány" : "Megnyitás") : "Elrejtés";
+}
+
+function setAnswerDetailsExpanded(expanded) {
+  const open = Boolean(expanded && narrowScreen.matches);
+  byId("answer").classList.toggle("details-expanded", open);
+  const toggle = byId("answer-details-toggle");
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.textContent = open ? "Kevesebb" : "Részletek";
+}
+
+function keepAnswerMapVisible(result) {
+  requestAnimationFrame(() => {
+    if (!narrowScreen.matches || state.phase !== "answer" || state.result !== result) return;
+    const map = mapStage.getBoundingClientRect();
+    const answer = byId("answer").getBoundingClientRect();
+    const height = window.innerHeight;
+    const y = window.scrollY;
+    const min = Math.max(0, y + map.bottom - height + 4);
+    const answerMax = Math.max(0, y + answer.top - 8);
+    const mapMax = Math.max(0, y + map.top - 8);
+    // Ha mindkettő elfér, a kompakt értékelés és a teljes térkép is maradjon látható.
+    // Kis kijelzőn legalább a térkép láthatósága legyen biztosított.
+    const max = min <= answerMax ? answerMax : mapMax;
+    const target = min <= max ? Math.min(Math.max(y, min), max) : mapMax;
+    if (Math.abs(target - y) > 2) window.scrollTo(0, target);
+  });
 }
 
 function newRound() {
   setClueCollapsed(false);
+  setAnswerDetailsExpanded(false);
   Object.assign(state, { phase: "round", hints: 0, result: null, labeledMapUsed: mapStage.dataset.mapView === "osm" });
   summaryHome = null;
   summaryResult = null;
@@ -1885,16 +1943,23 @@ function submit(guess, viaKeyboard = false, answeredAt = performance.now()) {
   byId("answer-accuracy").textContent = number.format(result.accuracy) + "%";
   byId("answer-time").textContent = number.format(seconds) + " mp";
   byId("answer-points").textContent = number.format(result.points);
+  byId("answer-compact-points").textContent = number.format(result.points) + " pont";
   byId("answer-map-factor").textContent = "Feladványszorzó ×" + factorNumber.format(multiplier * hintFactors[result.hints]) +
     " · " + hintLabels[result.hints];
   byId("next").textContent = state.index === state.deck.length - 1 ? "Eredmény megtekintése" : "Következő feladvány";
+  setClueCollapsed(true);
+  setAnswerDetailsExpanded(false);
   byId("answer").hidden = false;
   byId("map-legend").hidden = false;
   byId("map-operation").hidden = true;
   updateTotal();
+  if (narrowScreen.matches) resizeMap();
   frameResult(guess, project(city.lon, city.lat));
   scheduleDraw();
-  if (viaKeyboard || narrowScreen.matches) byId("answer-name").focus();
+  if (narrowScreen.matches) {
+    byId("answer-name").focus({ preventScroll: true });
+    keepAnswerMapVisible(result);
+  } else if (viaKeyboard) byId("answer-name").focus();
 }
 
 function showSummary() {
@@ -2120,7 +2185,11 @@ byId("study-popup").addEventListener("keydown", event => {
 });
 byId("restart").addEventListener("click", startGame);
 byId("clue-toggle").addEventListener("click", () => setClueCollapsed(!byId("round-clue").hidden));
-narrowScreen.addEventListener("change", () => setClueCollapsed(false));
+byId("answer-details-toggle").addEventListener("click", () => setAnswerDetailsExpanded(!byId("answer").classList.contains("details-expanded")));
+narrowScreen.addEventListener("change", () => {
+  setClueCollapsed(state.phase === "answer");
+  setAnswerDetailsExpanded(false);
+});
 byId("hint").addEventListener("click", requestHint);
 byId("next").addEventListener("click", nextRound);
 byId("choose-white").addEventListener("click", () => selectMapMode("white"));
