@@ -358,7 +358,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 .photo-dialog img { display: block; max-width: 100%; max-height: min(68dvh, 760px); width: auto; height: auto; margin: auto; object-fit: contain; border-radius: 5px; }
 .photo-dialog figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.5; }
 .photo-dialog .photo-original { display: inline-block; margin-top: 8px; font-size: .84rem; }
-@media (max-width: 690px) {
+@media (max-width: 690px), (min-width: 691px) and (max-width: 1024px) and (orientation: portrait) {
   .study-photo-link img { max-height: 150px; }
   .photo-dialog { padding: 10px; }
   .photo-dialog img { max-height: 60dvh; }
@@ -373,7 +373,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
   .game { grid-template-columns: minmax(260px, 305px) minmax(0, 1fr); gap: 13px; }
   .task { padding: 20px; }
 }
-@media (max-width: 690px) {
+@media (max-width: 690px), (min-width: 691px) and (max-width: 1024px) and (orientation: portrait) {
   .summary-map-link { display: inline-block; padding: 5px 0; font-size: .88rem; font-weight: 650; }
   .masthead { min-height: 65px; margin-bottom: 13px; flex-wrap: wrap; padding: 9px 0; }
   .brand { gap: 7px; }
@@ -400,13 +400,13 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 }
 :fullscreen { overflow: auto; }
 :fullscreen .map-stage { height: clamp(395px, 74vh, 890px); }
-@media (max-width: 690px) {
+@media (max-width: 690px), (min-width: 691px) and (max-width: 1024px) and (orientation: portrait) {
   :fullscreen .map-stage { height: clamp(295px, 58vh, 530px); }
 }
 
 /* MOBILE-COMPACT-V1: csak mobilos elrendezés. */
 #clue-toggle { display: none; }
-@media (max-width: 690px) {
+@media (max-width: 690px), (min-width: 691px) and (max-width: 1024px) and (orientation: portrait) {
   .page:has(#round:not([hidden]), #summary:not([hidden]), #study-list:not([hidden])) .masthead {
     min-height: 52px; padding: 5px 0; margin-bottom: 8px; flex-wrap: nowrap; gap: 5px;
   }
@@ -443,7 +443,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 }
 /* MOBILE-COMPACT-V2: kompakt válasz és tanulási fejléc. */
 #answer-compact-points, #answer-details-toggle { display: none; }
-@media (max-width: 690px) {
+@media (max-width: 690px), (min-width: 691px) and (max-width: 1024px) and (orientation: portrait) {
   #leave-study { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px; font-size: 0; white-space: nowrap; }
   #leave-study::before { content: "Vissza"; font-size: .79rem; }
   #round:has(#answer:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 6px; }
@@ -470,6 +470,77 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 @media (max-width: 690px) and (max-height: 650px) {
   .page:has(#answer:not([hidden])) .map-stage { height: clamp(245px, 48vh, 320px); height: clamp(245px, 48dvh, 320px); }
 }
+
+/* RESPONSIVE-LAYOUT-V3: álló tablet, képernyőhöz illeszkedő asztali értékelés és nagy kijelző. */
+.answer-detail-body { display: contents; }
+
+@media (min-width: 691px) and (max-width: 1024px) and (orientation: portrait) {
+  .map-stage { height: clamp(350px, 70vw, 65vh); height: clamp(350px, 70vw, 65dvh); }
+  :fullscreen .map-stage { height: clamp(350px, 70vw, 65dvh); }
+}
+
+/* A kétoszlopos mód csak a kompakt álló/tablet- és telefonmódon kívül érvényes. */
+@media (min-width: 691px) and (orientation: landscape), (min-width: 1025px) {
+  .page { --layout-top: 106px; --usable-height: calc(100dvh - var(--layout-top) - 12px); }
+  #round:has(#answer:not([hidden])) .round-title-row {
+    display: flex; align-items: center; justify-content: flex-end;
+  }
+  #round:has(#answer:not([hidden])) #round-title { display: none; }
+  #round:has(#answer:not([hidden])) #clue-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: .79rem; min-height: 44px;
+  }
+  #round:has(#answer:not([hidden])) progress { margin: 8px 0; }
+  #round:has(#answer:not([hidden])) .answer { margin-top: 6px; padding-top: 10px; }
+  #round:has(#answer:not([hidden])) #round-clue:not([hidden]) {
+    max-height: min(25vh, 12rem); overflow-y: auto;
+  }
+}
+/* A következő gomb ne kerüljön a hosszú értékelés miatt a kijelző alá. */
+@media (min-width: 691px) and (orientation: landscape) and (min-height: 540px),
+       (min-width: 1025px) and (min-height: 540px) {
+  .task:has(#round:not([hidden]) #answer:not([hidden])) {
+    display: flex; flex-direction: column; max-height: var(--usable-height);
+  }
+  #round:has(#answer:not([hidden])) { display: flex; flex-direction: column; min-height: 0; }
+  #round:has(#answer:not([hidden])) > :not(#answer) { flex-shrink: 0; }
+  #answer:not([hidden]) { display: flex; flex-direction: column; min-height: 0; }
+  #answer-name, #next { flex-shrink: 0; }
+  #answer .answer-detail-body { display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  #answer #answer-map-factor { margin-bottom: 8px; }
+}
+
+/* A nagy kijelzőkön a teljes munkaterület és az olvashatóság együtt növekszik.
+   A magasságkorlát az alacsony, ultraszéles ablakokat védi. */
+@media (min-width: 1600px) and (min-height: 900px) {
+  :root { font-size: clamp(16px, min(1.05vw, 1.9vh), 24px); }
+  .page { max-width: 2500px; padding-inline: clamp(24px, 2vw, 64px); --layout-top: 5rem; }
+  .masthead { min-height: 4rem; margin-bottom: 1rem; }
+  .game { grid-template-columns: minmax(355px, 24%) minmax(0, 1fr); gap: 1rem; }
+  .task { padding: 1.15rem; }
+  .button { min-height: 2.75rem; }
+  .brand-icon { width: 2.5rem; height: 2.5rem; flex-basis: 2.5rem; }
+  .map-choice button { min-height: 2.5rem; padding: .3rem .6rem; }
+  .map-heading, .map-mode, .map-footer { padding-inline: .8rem; }
+  .map-panel { display: flex; flex-direction: column; height: max(420px, var(--usable-height)); }
+  .map-panel > :not(.map-stage) { flex-shrink: 0; }
+  .map-stage { height: auto; min-height: 300px; flex: 1 1 auto; }
+  .map-controls button { width: 2.7rem; height: 2.7rem; }
+  .study-popup { width: min(20rem, calc(100% - 24px)); }
+  .study-popup.has-photo { width: min(23rem, calc(100% - 24px)); }
+  .study-photo-link img { max-height: 12rem; }
+}
+
+/* Teljes képernyő: a térkép alatti lábléc is elfér a kijelzőn.
+   A hosszabb tanulási lista és a források továbbra is görgethetők. */
+@media (min-width: 691px) and (orientation: landscape), (min-width: 1025px) {
+  :fullscreen .page { max-width: 2500px; padding-inline: clamp(16px, 2vw, 64px); --layout-top: 4.5rem; }
+  :fullscreen .masthead { min-height: 3.5rem; margin-bottom: 1rem; }
+  :fullscreen .map-panel { display: flex; flex-direction: column; height: max(330px, var(--usable-height)); }
+  :fullscreen .map-panel > :not(.map-stage) { flex-shrink: 0; }
+  :fullscreen .map-stage { height: auto; min-height: 220px; flex: 1 1 auto; }
+}
+
 </style>
 </head>
 <body>
@@ -522,6 +593,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
             <section id="answer" class="answer" aria-labelledby="answer-name" hidden>
               <h3 id="answer-name" tabindex="-1"></h3>
               <span id="answer-compact-points"></span>
+              <div class="answer-detail-body">
               <p class="answer-target" id="answer-target"></p>
               <p class="answer-distance" id="answer-distance"></p>
               <p id="reveal" class="reveal"></p>
@@ -531,6 +603,7 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
                 <div><dt>Körpont</dt><dd id="answer-points"></dd></div>
               </dl>
               <p class="answer-map-factor" id="answer-map-factor"></p>
+              </div>
               <button type="button" class="button button-outline" id="answer-details-toggle" aria-controls="answer-target reveal answer-stats answer-map-factor" aria-expanded="false">Részletek</button>
               <button type="button" class="button button-primary wide" id="next"></button>
             </section>
@@ -731,7 +804,7 @@ const centerLon = 19.4;
 const stretch = Math.cos(centerLat * rad);
 const centerMercator = mercatorLatitude(centerLat);
 const number = new Intl.NumberFormat("hu-HU", { maximumFractionDigits: 1 });
-const narrowScreen = matchMedia("(max-width: 690px)");
+const narrowScreen = matchMedia("(max-width: 690px), (min-width: 691px) and (max-width: 1024px) and (orientation: portrait)");
 const canvas = byId("map");
 const context = canvas.getContext("2d");
 const scaleLabel = byId("map-scale");
@@ -1343,7 +1416,13 @@ function drawCountyLayer(showNames) {
   context.strokeStyle = "#fffefa";
   context.fillStyle = "#302739";
   // Foglaljuk le a meglévő térképvezérlők helyét a feliratok elől.
-  const occupied = [
+  const canvasRect = canvas.getBoundingClientRect();
+  const wideControls = matchMedia("(min-width: 1600px) and (min-height: 900px)").matches;
+  const occupied = wideControls ? [...mapStage.querySelectorAll(".map-controls, .compass")].map(element => {
+    const rect = element.getBoundingClientRect();
+    return { left: rect.left - canvasRect.left - 4, right: rect.right - canvasRect.left + 4,
+      top: rect.top - canvasRect.top - 4, bottom: rect.bottom - canvasRect.top + 4 };
+  }) : [
     { left: size.width - (narrowScreen.matches ? 146 : 61), right: size.width, top: 0,
       bottom: narrowScreen.matches ? 60 : 146 },
     { left: 0, right: 49, top: 0, bottom: 66 }
@@ -1423,6 +1502,10 @@ function resizeMap() {
   if (state.phase === "summary") {
     fitSummaryMap();
     return;
+  }
+  if (state.phase === "answer" && state.result) {
+    const { guess, target } = resultPositions(state.result);
+    frameResult(guess, target);
   }
   scheduleDraw();
 }
@@ -1836,7 +1919,7 @@ function updateHintButton() {
 }
 
 function setClueCollapsed(collapsed) {
-  const hidden = Boolean(collapsed && narrowScreen.matches);
+  const hidden = Boolean(collapsed && (narrowScreen.matches || state.phase === "answer"));
   byId("round-clue").hidden = hidden;
   const toggle = byId("clue-toggle");
   toggle.setAttribute("aria-expanded", String(!hidden));
@@ -1953,7 +2036,7 @@ function submit(guess, viaKeyboard = false, answeredAt = performance.now()) {
   byId("map-legend").hidden = false;
   byId("map-operation").hidden = true;
   updateTotal();
-  if (narrowScreen.matches) resizeMap();
+  resizeMap();
   frameResult(guess, project(city.lon, city.lat));
   scheduleDraw();
   if (narrowScreen.matches) {
