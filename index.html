@@ -294,8 +294,15 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
 }
 .map-scale i { display: block; height: 5px; border: 1px solid currentColor; border-top: 0; }
 .map-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 5px 12px; min-height: 43px; padding: 7px 14px; border-top: 1px solid var(--stroke); }
-.map-attribution { font-size: .71rem; margin-left: auto; }
-.map-attribution > span { display: block; }
+/* A legbővebb forráslista helyét akkor is lefoglaljuk, ha valamelyik réteg ki van kapcsolva.
+   A tényleges hivatkozások ugyanazon a rácscellán belül, jobbra igazítva tördelődnek. */
+.map-attribution { display: grid; font-size: .71rem; margin-left: auto; min-width: 0; max-width: 100%; }
+.map-attribution > .attribution-reserve, .map-attribution > .attribution-links {
+  grid-area: 1 / 1; display: flex; flex-wrap: wrap; justify-content: flex-end;
+  align-content: center; align-items: baseline; gap: 0 .8em; min-width: 0; text-align: right;
+}
+.map-attribution > span > span { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.attribution-reserve { visibility: hidden; pointer-events: none; user-select: none; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 12px; }
 .legend span { display: inline-flex; gap: 5px; align-items: center; }
 .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -778,10 +785,16 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 8px; }
             </div>
             <span id="map-operation">Görgő vagy két ujj a nagyításhoz · húzás a mozgatáshoz</span>
             <span id="map-attribution" class="map-attribution">
-              <span id="attribution-white" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a></span>
-              <span id="attribution-osm" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a></span>
-              <span id="attribution-offline" hidden><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span>
-              <span id="attribution-counties" hidden>Megyehatárok · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL&nbsp;1.0</a></span>
+              <span class="attribution-reserve" aria-hidden="true">
+                <span>© OpenStreetMap közreműködők · © CARTO</span>
+                <span>Megyehatárok · © OpenStreetMap közreműködők · ODbL&nbsp;1.0</span>
+              </span>
+              <span class="attribution-links">
+                <span id="attribution-white" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a></span>
+                <span id="attribution-osm" hidden>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a></span>
+                <span id="attribution-offline" hidden><a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a></span>
+                <span id="attribution-counties" hidden>Megyehatárok · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap közreműködők</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL&nbsp;1.0</a></span>
+              </span>
             </span>
           </div>
         </section>
