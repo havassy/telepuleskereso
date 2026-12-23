@@ -21,7 +21,7 @@
   },
   {
     "nev": "Balatonfüred",
-    "leiras": "A savanyúvízforrásokra épülő fürdőkultúra már a reformkorban országosan ismertté tette a várost. Környékének kedvező adottságú lejtőin szőlőtermesztés folyik, a borvidék egyik jellegzetes fajtája az olaszrizling. Az Anna-bál és a történelmi villák a fürdőkultúra múltját idézik. Ma jelentős üdülőváros, a Kékszalag vitorlásverseny rajt- és célhelye.",
+    "leiras": "A savanyúvízforrásokra épülő fürdőkultúra már a reformkorban országosan ismertté tette a várost. Az Anna-bál és a történelmi villák a fürdőkultúra múltját idézik. Ma jelentős üdülőváros, a Kékszalag vitorlásverseny rajt- és célhelye. Környékének kedvező adottságú lejtőin szőlőtermesztés folyik, a borvidék egyik jellegzetes fajtája az olaszrizling.",
     "segitseg": "A Balaton északi partján, a Tihanyi-félszigettől északra, Veszprémtől délre található. Veszprém megye délkeleti részén keresd.",
     "alternativ_leirasok": [
       "A település a hazai vitorlássport egyik fontos központja, kikötőjéből indul és ide érkezik vissza a Kékszalag tókerülő vitorlásverseny. Gazdasági életéhez a szőlő- és bortermelés hagyománya is kapcsolódik. Történelmi villanegyedének épületei a reformkori fürdőélet emlékeit őrzik."
@@ -29,12 +29,12 @@
   },
   {
     "nev": "Berente",
-    "leiras": "A szocialista iparfejlesztés idején a községet a szomszédos vegyipari városhoz csatolták, közigazgatási önállóságát 1999-ben nyerte vissza. A BorsodChem, az egykori Borsodi Vegyi Kombinát (BVK) ipartelepének jelentős része a község területén fekszik, így a kis lélekszámú település önkormányzata jelentős iparűzésiadó-bevételhez jut. Ipartörténetében fontos szerepet játszott a térség szénbányászatára épült, 2011-ben bezárt Borsodi Hőerőmű is.",
+    "leiras": "A szocialista iparfejlesztés idején a községet a szomszédos vegyipari városhoz csatolták, közigazgatási önállóságát 1999-ben nyerte vissza. Ipartörténetében fontos szerepet játszott a térség szénbányászatára épült, 2011-ben bezárt Borsodi Hőerőmű. A BorsodChem, az egykori Borsodi Vegyi Kombinát (BVK) ipartelepének jelentős része a község területén fekszik, így a kis lélekszámú település önkormányzata jelentős iparűzésiadó-bevételhez jut.",
     "segitseg": "A Sajó völgyében, Kazincbarcika és Sajószentpéter között, Miskolctól északnyugatra található. Borsod-Abaúj-Zemplén megye nyugati felében keresd."
   },
   {
     "nev": "Békéscsaba",
-    "leiras": "A török korszak után szlovák telepesek is részt vettek a város újranépesítésében. Kultúrájuk a helyi hagyományokban és gasztronómiában is megjelenik. Ipartörténetében a tégla- és cserépgyártás, valamint a Kner Nyomdához kötődő nyomdaipar is fontos szerepet játszott. A nyomdaiparhoz kapcsolódó csomagolóanyag-gyártás ma is jelentős. Jelentős vasúti csomópont. A magyar kolbászkészítés egyik legismertebb központja.",
+    "leiras": "A török korszak után szlovák telepesek is részt vettek a város újranépesítésében. Kultúrájuk a helyi hagyományokban és gasztronómiában is megjelenik. A város a magyar kolbászkészítés egyik legismertebb központja. Ipartörténetében a tégla- és cserépgyártás, valamint a Kner Nyomdához kötődő nyomdaipar is fontos szerepet játszott. A nyomdaiparhoz kapcsolódó csomagolóanyag-gyártás ma is jelentős. A város fontos vasúti csomópont.",
     "segitseg": "A Körös–Maros közén, Gyulától nyugatra és Orosházától északkeletre található. Békés megye székhelyét a megye középső részén keresd."
   },
   {
@@ -108,7 +108,7 @@
   },
   {
     "nev": "Hatvan",
-    "leiras": "A város fejlődésében fontos szerepet játszott a vasút, amely jelentős közlekedési csomóponttá tette. Iparában egykor a cukorgyártás is meghatározó volt. Barokk Grassalkovich-kastélyában vadászati múzeum működik. Ma a német Bosch vállalat üzeme révén az autóelektronikai ipar fontos hazai központja.",
+    "leiras": "A város fejlődésében fontos szerepet játszott a vasút, amely jelentős közlekedési csomóponttá tette. Iparában egykor a cukorgyártás is meghatározó volt. Ma a német Bosch vállalat üzeme révén az autóelektronikai ipar fontos hazai központja. Barokk Grassalkovich-kastélyában vadászati múzeum működik.",
     "segitseg": "A Zagyva völgyében, az Alföld északi peremén, Gödöllőtől keletre és Gyöngyöstől délnyugatra található. Heves megye nyugati részén keresd."
   },
   {
@@ -158,7 +158,7 @@
   },
   {
     "nev": "Kecskemét",
-    "leiras": "Az egykori mezőváros gazdaságában a tanyás gazdálkodás és a homoki gyümölcstermesztés fontos szerepet játszott. Ismert helyi termék a kajszibarackból készített pálinka. Szecessziós épületei közé tartozik a Cifrapalota és a Városháza. Itt született Kodály Zoltán. Napjainkban a Mercedes-Benz gyára révén az autóipar is meghatározó.",
+    "leiras": "Az egykori mezőváros gazdaságában a tanyás gazdálkodás és a homoki gyümölcstermesztés fontos szerepet játszott. Ismert helyi termék a kajszibarackból készített pálinka. Napjainkban a Mercedes-Benz gyára révén az autóipar is meghatározó. Szecessziós épületei közé tartozik a Cifrapalota és a Városháza. Itt született Kodály Zoltán.",
     "segitseg": "A Duna–Tisza közi Homokhátságon, Budapesttől délkeletre és Szegedtől északnyugatra, az M5-ös autópálya mellett található. Bács-Kiskun megye székhelyét a megye északi részén keresd.",
     "alternativ_leirasok": [
       "A nagy határú egykori mezőváros gazdaságát a piaci kereskedelem, a tanyás gazdálkodás és a gyümölcstermesztés formálta. A város századfordulós fejlődésének emléke a szecessziós Cifrapalota és a Városháza. Itt született Kodály Zoltán zeneszerző és zenepedagógus, akinek munkássága világszerte ismert."
@@ -171,12 +171,12 @@
   },
   {
     "nev": "Komárom",
-    "leiras": "Az első világháborút követő határváltozások a történelmi várost két ország között osztották meg. Szőny városrészében találhatók az ókori római Brigetio maradványai. Az utóbbi évtizedek ipari beruházásai közé tartoznak a dél-koreai SK elektromos autókhoz akkumulátorokat gyártó üzemei. Történelmi nevezetessége a Monostori erőd.",
+    "leiras": "Szőny városrészében találhatók az ókori római Brigetio maradványai. Az első világháborút követő határváltozások a történelmi várost két ország között osztották meg. Történelmi nevezetessége a Monostori erőd. Az utóbbi évtizedek ipari beruházásai közé tartoznak a dél-koreai SK elektromos autókhoz akkumulátorokat gyártó üzemei.",
     "segitseg": "A Duna jobb partján, a szlovákiai Révkomárommal szemben, Győrtől keletre és Tatától északnyugatra található. Komárom-Esztergom megye északnyugati részén keresd."
   },
   {
     "nev": "Kőszeg",
-    "leiras": "A kisváros fejlődésében egykor fontos szerepet játszott a kereskedelem. Műemlékekben gazdag történelmi belvárosa és a környék kirándulóhelyei ma jelentős turisztikai vonzerőt jelentenek. A város 1532-ben Jurisics Miklós vezetésével sikeresen ellenállt a török ostromnak. A török sereg elvonulásának emlékére a helyi hagyomány szerint mindennap délelőtt 11 órakor is megszólalnak a harangok.",
+    "leiras": "A kisváros fejlődésében egykor fontos szerepet játszott a kereskedelem. A város 1532-ben Jurisics Miklós vezetésével sikeresen ellenállt a török ostromnak. A török sereg elvonulásának emlékére a helyi hagyomány szerint mindennap délelőtt 11 órakor is megszólalnak a harangok. Műemlékekben gazdag történelmi belvárosa és a környék kirándulóhelyei ma jelentős turisztikai vonzerőt jelentenek.",
     "segitseg": "Az Alpokalján, az Írott-kő közelében, Szombathelytől északra, az osztrák határ mellett található. Vas megye északnyugati részén keresd."
   },
   {
@@ -199,7 +199,7 @@
   },
   {
     "nev": "Nagykanizsa",
-    "leiras": "A város gazdasági fejlődését a kereskedelem és a 19. században kiépülő vasúthálózat alapozta meg. Egykor sörgyártása, bútoripara és lámpagyártása is jelentős volt. Ma is fontos közlekedési csomópont az Adria felé vezető útvonalakon. A 20. században a hazai kőolajipar egyik központjává vált. A Magyar–Amerikai Olajipari Részvénytársaság (MAORT) lakótelepet is építtetett a városban. Mai iparában az épületgépészeti szabályozó- és mérőeszközök gyártása is fontos szerepet játszik.",
+    "leiras": "A város gazdasági fejlődését a kereskedelem és a 19. században kiépülő vasúthálózat alapozta meg. Ma is fontos közlekedési csomópont az Adria felé vezető útvonalakon. Egykor sörgyártása, bútoripara és lámpagyártása is jelentős volt. A 20. században a hazai kőolajipar egyik központjává vált. A Magyar–Amerikai Olajipari Részvénytársaság (MAORT) lakótelepet is építtetett a városban. Mai iparában az épületgépészeti szabályozó- és mérőeszközök gyártása is fontos szerepet játszik.",
     "segitseg": "A Zalai-dombság déli részén, a Kis-Balatontól délnyugatra, Zalaegerszegtől délre található. Zala megye déli részén keresd."
   },
   {
@@ -214,7 +214,7 @@
   },
   {
     "nev": "Ózd",
-    "leiras": "A város fejlődését hosszú időn keresztül a vas- és acélipar határozta meg. A rendszerváltás körüli gazdasági szerkezetváltás során a kohászat visszaszorulása súlyos társadalmi és gazdasági problémákat okozott. Az acélipar kisebb jelentőséggel ma is jelen van. A gazdasági szerkezetváltás újabb példája a magyar Wellis masszázsmedence-gyártó üzeme. Vasgyára egykor a Rimamurány–Salgótarjáni Vasmű vállalatához tartozott.",
+    "leiras": "A város fejlődését hosszú időn keresztül a vas- és acélipar határozta meg. Vasgyára egykor a Rimamurány–Salgótarjáni Vasmű vállalatához tartozott. A rendszerváltás körüli gazdasági szerkezetváltás során a kohászat visszaszorulása súlyos társadalmi és gazdasági problémákat okozott. Az acélipar kisebb jelentőséggel ma is jelen van. A gazdasági szerkezetváltás újabb példája a magyar Wellis masszázsmedence-gyártó üzeme.",
     "segitseg": "A Bükk hegységtől északnyugatra, Salgótarjántól keletre és Miskolctól északnyugatra található. Borsod-Abaúj-Zemplén megye nyugati részén keresd."
   },
   {
@@ -224,7 +224,7 @@
   },
   {
     "nev": "Pannonhalma",
-    "leiras": "A kisváros életében fontos szerepet játszanak az egyházi intézmények és az idegenforgalom. A szerzetesi gazdálkodás hagyományaihoz a szőlőtermesztés, a borászat és a gyógynövények termesztése is hozzátartozik. A környező borvidéken elsősorban fehérborokat készítenek. A 996-ban alapított bencés főapátság természeti környezetével együtt a világörökség része.",
+    "leiras": "A kisváros életében fontos szerepet játszanak az egyházi intézmények és az idegenforgalom. A 996-ban alapított bencés főapátság természeti környezetével együtt a világörökség része. A szerzetesi gazdálkodás hagyományaihoz a szőlőtermesztés, a borászat és a gyógynövények termesztése is hozzátartozik. A környező borvidéken elsősorban fehérborokat készítenek.",
     "segitseg": "A Kisalföld délkeleti peremén, a Sokorói-dombság területén, Győrtől délkeletre található. Győr-Moson-Sopron megye délkeleti részén keresd."
   },
   {
@@ -257,17 +257,17 @@
   },
   {
     "nev": "Sopron",
-    "leiras": "A római korban Scarbantia néven ismert település a Borostyánkő út mentén fejlődött ki. Történelmi belvárosának jelképe a Tűztorony. Az 1921-es népszavazás eredményeként Magyarország része maradt, ezért elnyerte a „leghűségesebb város” címet. Gazdaságában fontos szerepet játszik az idegenforgalom, a holland Heineken üzeméhez kötődő sörgyártás és a bútoripar. Egyeteme az erdőmérnök- és faiparimérnök-képzés hazai központja. Az osztrák határ közelsége miatt lakói közül sokan Ausztriába járnak dolgozni. Nagy múltú szőlő- és bortermelésének jellegzetes bora a kékfrankos.",
+    "leiras": "A római korban Scarbantia néven ismert település a Borostyánkő út mentén fejlődött ki. Történelmi belvárosának jelképe a Tűztorony. Az 1921-es népszavazás eredményeként Magyarország része maradt, ezért elnyerte a „leghűségesebb város” címet. Nagy múltú szőlő- és bortermelésének jellegzetes bora a kékfrankos. Gazdaságában fontos szerepet játszik az idegenforgalom, a holland Heineken üzeméhez kötődő sörgyártás és a bútoripar. Egyeteme az erdőmérnök- és faiparimérnök-képzés hazai központja. Az osztrák határ közelsége miatt lakói közül sokan Ausztriába járnak dolgozni.",
     "segitseg": "Az Alpokalján, a Fertő tótól délnyugatra, az osztrák határ közelében, Győrtől nyugatra található. Győr-Moson-Sopron megye nyugati részén keresd."
   },
   {
     "nev": "Százhalombatta",
-    "leiras": "A szocialista iparosítás során az 1960-as évektől gyors fejlődésnek indult település lakossága az ipari beruházások következtében jelentősen megnőtt. Nevét a területén található vaskori halomsírokról kapta. Ma Magyarország egyik jelentős energetikai központja: itt működik a Dunamenti Erőmű és a MOL Dunai Finomítója, amely kőolaj feldolgozásával foglalkozik.",
+    "leiras": "A település nevét a területén található vaskori halomsírokról kapta. A szocialista iparosítás során az 1960-as évektől gyors fejlődésnek indult település lakossága az ipari beruházások következtében jelentősen megnőtt. Ma Magyarország egyik jelentős energetikai központja: itt működik a Dunamenti Erőmű és a MOL Dunai Finomítója, amely kőolaj feldolgozásával foglalkozik.",
     "segitseg": "A Duna jobb partján, Budapesttől délnyugatra, Érdtől délre található. Pest megye délnyugati részén keresd."
   },
   {
     "nev": "Szeged",
-    "leiras": "A város mai, körutakból és sugárutakból álló szerkezete az 1879-es árvíz utáni újjáépítés során alakult ki. Hagyományos élelmiszeripari termékei a fűszerpaprika és a Pick téliszalámi. Jelentős egyetemi központ, itt dolgozott a Nobel-díjas Szent-Györgyi Albert. Gazdaságának újabb fejlődési lehetősége a kínai BYD elektromosautó-gyára, amelyben a sorozatgyártást előkészítő próbagyártás 2026-ban kezdődött meg.",
+    "leiras": "A város mai, körutakból és sugárutakból álló szerkezete az 1879-es árvíz utáni újjáépítés során alakult ki. Hagyományos élelmiszeripari termékei a fűszerpaprika és a Pick téliszalámi. Gazdaságának újabb fejlődési lehetősége a kínai BYD elektromosautó-gyára, amelyben a sorozatgyártást előkészítő próbagyártás 2026-ban kezdődött meg. Jelentős egyetemi központ, itt dolgozott a Nobel-díjas Szent-Györgyi Albert.",
     "segitseg": "A Tisza két partján, a Maros torkolatának közelében, Hódmezővásárhelytől délnyugatra és Makótól nyugatra található. Csongrád-Csanád megye székhelyét a megye déli részén keresd.",
     "alternativ_leirasok": [
       "A település és környéke a fűszerpaprika termesztésének és feldolgozásának egyik legismertebb hazai központja. A város híres élelmiszeripari terméke a Pick szalámi is. A Dóm tér és a Fogadalmi templom a történelmi árvíz utáni újjáépítéshez, illetve az azt követő fogadalomhoz kapcsolódik."
@@ -356,12 +356,12 @@
   },
   {
     "nev": "Visegrád",
-    "leiras": "A középkorban fontos királyi székhely és stratégiai jelentőségű település volt. A Mátyás király idején reneszánsz stílusban átépített királyi palota, a fellegvár és a Salamon-torony ma jelentős turisztikai látványosságok. Károly Róbert 1335-ben itt rendezte meg a magyar, a cseh és a lengyel uralkodó találkozóját, amelynek gazdasági és kereskedelmi jelentősége is volt.",
+    "leiras": "A középkorban fontos királyi székhely és stratégiai jelentőségű település volt. Károly Róbert 1335-ben itt rendezte meg a magyar, a cseh és a lengyel uralkodó találkozóját, amelynek gazdasági és kereskedelmi jelentősége is volt. A Mátyás király idején reneszánsz stílusban átépített királyi palota, a fellegvár és a Salamon-torony ma jelentős turisztikai látványosságok.",
     "segitseg": "A Duna jobb partján, a Dunakanyarban, Nagymarossal szemben, Esztergomtól keletre és Szentendrétől északnyugatra található. Pest megye északi részén keresd."
   },
   {
     "nev": "Visonta",
-    "leiras": "A község gazdasági szerepét a szocialista korszakban megkezdett nagy energetikai beruházás határozta meg. A külszíni szénbányászat jelentősen átalakította a környező tájat, a kitermelt területeken rekultivációt végeznek. Az energiatermelés jövőjét ma a fosszilis energiahordozók használatának visszaszorítása is befolyásolja. Itt működik a lignitre települt Mátrai Erőmű.",
+    "leiras": "A község gazdasági szerepét a szocialista korszakban megkezdett nagy energetikai beruházás határozta meg. Itt működik a lignitre települt Mátrai Erőmű. A külszíni szénbányászat jelentősen átalakította a környező tájat, a kitermelt területeken rekultivációt végeznek. Az energiatermelés jövőjét ma a fosszilis energiahordozók használatának visszaszorítása is befolyásolja.",
     "segitseg": "A Mátra déli előterében, Gyöngyöstől keletre és Egertől délnyugatra található. Heves megye középső részén keresd."
   },
   {
